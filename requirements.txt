@@ -1,0 +1,10 @@
+pillow>=10.0
+piexif>=1.1.3
+huggingface_hub>=0.23
+# optional but recommended
+c2pa-python>=0.10     # C2PA / Content Credentials reader (else falls back to c2patool, else raw marker scan)
+numpy>=1.26           # needed by jpegio
+jpegio>=0.2.8         # DCT coefficients for the double-compression check
+# dev
+pytest>=8
+# system tools (optional): exiftool  ->  brew install exiftool
