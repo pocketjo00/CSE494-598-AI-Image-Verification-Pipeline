@@ -7,6 +7,10 @@ This repo implements **Stage 1, intake / chain of custody**, **Stage 2, metadata
 **Stage 3, the AI-image classifier** (a CLIP linear probe, plus a hook for evaluating outside detectors like CO-SPY).
 All three feed one shared risk score that routes each image.
 
+**Report:** [docs/Pipeline_Design_and_Methods_Report.pdf](docs/Pipeline_Design_and_Methods_Report.pdf) covers the design,
+the changes made along the way and why, and the full-dataset results. The raw numbers behind it are in
+[runs/SUMMARY.md](runs/SUMMARY.md), `runs/all_runs.xlsx` and each `runs/<run_id>/results.xlsx`.
+
 ```
 submission ─► 1. intake ─────────► 2. metadata triage ─────────────► risk fusion ─► route
               SHA-256, sniff,      a. provenance  (C2PA, XMP, gen params)   ▲        auto_approve
