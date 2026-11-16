@@ -1,0 +1,1378 @@
+eval_set,group,metric,value,n,threshold,run_id
+test@0.5,overall,auroc,0.8770703933747412,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,avg_precision,0.9528856624632449,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,accuracy,0.785935085007728,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,balanced_accuracy,0.7848228663446055,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,tpr_fake,0.7870370370370371,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,tnr_real,0.782608695652174,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,tp,765.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,fn,207.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,tn,252.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,overall,fp,70.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=fake_damaged,accuracy,0.7870370370370371,972,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=fake_damaged,tpr_fake,0.7870370370370371,972,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=fake_damaged,tp,765.0,972,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=fake_damaged,fn,207.0,972,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=fake_damaged,tn,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=fake_damaged,fp,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_damaged,accuracy,0.81875,160,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_damaged,tnr_real,0.81875,160,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_damaged,tn,131.0,160,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_damaged,fp,29.0,160,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_undamaged,accuracy,0.7469135802469136,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_undamaged,tnr_real,0.7469135802469136,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_undamaged,tn,121.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,subclass=real_undamaged,fp,41.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=gpt-image-2,auroc,0.8410397975615367,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=gpt-image-2,accuracy,0.7345679012345679,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=gpt-image-2,tpr_fake,0.7345679012345679,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=gpt-image-2,tp,119.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=gpt-image-2,fn,43.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=grok-imagine-image,auroc,0.8359021547427345,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=grok-imagine-image,accuracy,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=grok-imagine-image,tpr_fake,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=grok-imagine-image,tp,110.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=grok-imagine-image,fn,52.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=nano-banana-2,auroc,0.8270838125910589,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=nano-banana-2,accuracy,0.6851851851851852,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=nano-banana-2,tpr_fake,0.6851851851851852,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=nano-banana-2,tp,111.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=nano-banana-2,fn,51.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-2.0-pro,auroc,0.9356644429108197,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-2.0-pro,accuracy,0.8950617283950617,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-2.0-pro,tpr_fake,0.8950617283950617,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-2.0-pro,tp,145.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-2.0-pro,fn,17.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-edit-max,auroc,0.9346292462234491,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-edit-max,accuracy,0.9012345679012346,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-edit-max,tpr_fake,0.9012345679012346,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-edit-max,tp,146.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-edit-max,fn,16.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=wan2.7-image-pro,auroc,0.8881029062188482,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=wan2.7-image-pro,accuracy,0.8271604938271605,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=wan2.7-image-pro,tpr_fake,0.8271604938271605,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=wan2.7-image-pro,tp,134.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=wan2.7-image-pro,fn,28.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,auroc,0.8828666350261034,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,avg_precision,0.9581108412327936,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,accuracy,0.7958783120706575,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,balanced_accuracy,0.7917075357274692,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,tpr_fake,0.7997416020671835,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,tnr_real,0.7836734693877551,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,tp,619.0,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,fn,155.0,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,tn,192.0,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=e-commerce,fp,53.0,1019,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,auroc,0.8182720953326714,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,avg_precision,0.8886361728815048,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,accuracy,0.688622754491018,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,balanced_accuracy,0.7113538563389606,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,tpr_fake,0.6491228070175439,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,tnr_real,0.7735849056603774,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,tp,74.0,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,fn,40.0,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,tn,41.0,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=food,fp,12.0,167,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,auroc,0.9136904761904763,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,avg_precision,0.9678424512428119,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,accuracy,0.8425925925925926,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,balanced_accuracy,0.8244047619047619,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,tpr_fake,0.8571428571428571,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,tnr_real,0.7916666666666666,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,tp,72.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,fn,12.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,tn,19.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,scenario=travel,fp,5.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,auroc,0.9756944444444444,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,avg_precision,0.9887510838597793,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,accuracy,0.8611111111111112,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,balanced_accuracy,0.8333333333333333,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,tpr_fake,0.9166666666666666,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,tnr_real,0.75,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,tp,22.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,fn,2.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,tn,9.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=All Beauty,fp,3.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,auroc,0.6919191919191919,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,avg_precision,0.9294218144178358,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,accuracy,0.676923076923077,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,balanced_accuracy,0.5521885521885521,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,tpr_fake,0.7407407407407407,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,tnr_real,0.36363636363636365,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,tp,40.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,fn,14.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,tn,4.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Amazon Fashion,fp,7.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Appliances,accuracy,1.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Appliances,tnr_real,1.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Appliances,tp,0.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Appliances,fn,0.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Appliances,tn,7.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Appliances,fp,0.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",auroc,0.875,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",avg_precision,0.8825752405668716,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",accuracy,0.6190476190476191,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",balanced_accuracy,0.6597222222222222,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",tpr_fake,0.375,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",tnr_real,0.9444444444444444,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",tp,9.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",fn,15.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",tn,17.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Arts, Crafts & Sewing",fp,1.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,auroc,0.9699074074074074,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,avg_precision,0.9949147327253508,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,accuracy,0.8928571428571429,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,balanced_accuracy,0.9027777777777777,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,tpr_fake,0.8888888888888888,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,tnr_real,0.9166666666666666,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,tp,64.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,fn,8.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,tn,11.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Automotive,fp,1.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Baby Products,accuracy,1.0,6,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Baby Products,tnr_real,1.0,6,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Baby Products,tp,0.0,6,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Baby Products,fn,0.0,6,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Baby Products,tn,6.0,6,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Baby Products,fp,0.0,6,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,auroc,0.9074074074074074,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,avg_precision,0.9835457038565916,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,accuracy,0.7619047619047619,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,balanced_accuracy,0.8611111111111112,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,tpr_fake,0.7222222222222222,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,tnr_real,1.0,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,tp,13.0,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,fn,5.0,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,tn,3.0,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Beauty & Personal Care,fp,0.0,21,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,auroc,0.6018518518518519,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,avg_precision,0.8595129070512701,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,accuracy,0.4583333333333333,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,balanced_accuracy,0.5833333333333334,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,tpr_fake,0.3333333333333333,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,tnr_real,0.8333333333333334,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,tp,6.0,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,fn,12.0,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,tn,5.0,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Books,fp,1.0,24,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,auroc,0.6666666666666667,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,avg_precision,0.9229207668463221,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,accuracy,0.6190476190476191,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,balanced_accuracy,0.5694444444444444,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,tpr_fake,0.6388888888888888,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,tnr_real,0.5,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,tp,23.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,fn,13.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,tn,3.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=CDs & Vinyl,fp,3.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,auroc,1.0,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,avg_precision,0.9999999999999999,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,accuracy,0.972972972972973,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,balanced_accuracy,0.9833333333333334,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,tpr_fake,0.9666666666666667,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,tnr_real,1.0,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,tp,29.0,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,fn,1.0,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,tn,7.0,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Cell Phones & Accessories,fp,0.0,37,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",auroc,0.9481481481481481,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",avg_precision,0.9904019629025613,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",accuracy,0.8671875,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",balanced_accuracy,0.8805555555555555,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",tpr_fake,0.8611111111111112,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",tnr_real,0.9,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",tp,93.0,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",fn,15.0,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",tn,18.0,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Clothing, Shoes & Jewelry",fp,2.0,128,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",auroc,0.7637292464878671,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",avg_precision,0.8323839325599467,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",accuracy,0.5783132530120482,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",balanced_accuracy,0.6040868454661559,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",tpr_fake,0.5185185185185185,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",tnr_real,0.6896551724137931,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",tp,28.0,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",fn,26.0,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",tn,20.0,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Delivery, Pickup & Dine-Out",fp,9.0,83,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,auroc,0.7866666666666667,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,avg_precision,0.9169147071327817,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,accuracy,0.575,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,balanced_accuracy,0.65,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,tpr_fake,0.5,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,tnr_real,0.8,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,tp,15.0,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,fn,15.0,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,tn,8.0,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Electronics,fp,2.0,40,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,auroc,0.8777777777777778,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,avg_precision,0.9331429666657464,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,accuracy,0.7976190476190477,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,balanced_accuracy,0.8208333333333333,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,tpr_fake,0.7666666666666667,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,tnr_real,0.875,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,tp,46.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,fn,14.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,tn,21.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Grocery & Gourmet Food,fp,3.0,84,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,auroc,0.9030303030303031,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,avg_precision,0.8979418733125338,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,accuracy,0.7692307692307693,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,balanced_accuracy,0.7333333333333334,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,tpr_fake,0.9666666666666667,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,tnr_real,0.5,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,tp,29.0,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,fn,1.0,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,tn,11.0,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Handmade Products,fp,11.0,52,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,auroc,0.9642857142857142,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,avg_precision,0.9935768642579275,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,accuracy,0.88,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,balanced_accuracy,0.8779761904761905,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,tpr_fake,0.8809523809523809,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,tnr_real,0.875,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,tp,37.0,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,fn,5.0,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,tn,7.0,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Household,fp,1.0,50,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,auroc,0.9861111111111112,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,avg_precision,0.9977664067576348,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,accuracy,0.7142857142857143,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,balanced_accuracy,0.8333333333333333,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,tpr_fake,0.6666666666666666,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,tnr_real,1.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,tp,24.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,fn,12.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,tn,6.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Health & Personal Care,fp,0.0,42,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,auroc,0.9861111111111112,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,avg_precision,0.9967948717948716,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,accuracy,0.9666666666666667,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,balanced_accuracy,0.9791666666666667,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,tpr_fake,0.9583333333333334,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,tnr_real,1.0,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,tp,23.0,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,fn,1.0,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,tn,6.0,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Home & Kitchen,fp,0.0,30,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,auroc,0.9136904761904763,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,avg_precision,0.9678424512428119,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,accuracy,0.8425925925925926,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,balanced_accuracy,0.8244047619047619,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,tpr_fake,0.8571428571428571,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,tnr_real,0.7916666666666666,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,tp,72.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,fn,12.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,tn,19.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Hotels & Accommodations,fp,5.0,108,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,auroc,0.8787878787878788,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,avg_precision,0.9549434913737028,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,accuracy,0.6341463414634146,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,balanced_accuracy,0.75,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,tpr_fake,0.5,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,tnr_real,1.0,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,tp,15.0,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,fn,15.0,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,tn,11.0,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Industrial & Scientific,fp,0.0,41,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,auroc,1.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,avg_precision,1.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,accuracy,0.8571428571428571,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,balanced_accuracy,0.5,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,tpr_fake,1.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,tnr_real,0.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,tp,6.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,fn,0.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,tn,0.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Magazine Subscriptions,fp,1.0,7,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,auroc,1.0,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,avg_precision,1.0,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,accuracy,0.8888888888888888,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,balanced_accuracy,0.8333333333333334,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,tpr_fake,1.0,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,tnr_real,0.6666666666666667,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,tp,6.0,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,fn,0.0,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,tn,2.0,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Musical Instruments,fp,1.0,9,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,auroc,0.9444444444444445,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,avg_precision,0.9872760042894683,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,accuracy,0.8666666666666667,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,balanced_accuracy,0.875,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,tpr_fake,0.8611111111111112,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,tnr_real,0.8888888888888888,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,tp,31.0,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,fn,5.0,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,tn,8.0,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Office Products,fp,1.0,45,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",auroc,0.932712215320911,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",avg_precision,0.9672383138461431,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",accuracy,0.8615384615384616,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",balanced_accuracy,0.8633540372670807,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",tpr_fake,0.8571428571428571,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",tnr_real,0.8695652173913043,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",tp,36.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",fn,6.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",tn,20.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,"category=Patio, Lawn & Garden",fp,3.0,65,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Sports & Outdoors,accuracy,1.0,4,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Sports & Outdoors,tnr_real,1.0,4,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Sports & Outdoors,tp,0.0,4,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Sports & Outdoors,fn,0.0,4,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Sports & Outdoors,tn,4.0,4,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Sports & Outdoors,fp,0.0,4,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,auroc,0.8,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,avg_precision,0.7345238095238095,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,accuracy,0.9090909090909091,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,balanced_accuracy,0.9,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,tpr_fake,1.0,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,tnr_real,0.8,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,tp,6.0,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,fn,0.0,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,tn,4.0,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Tools & Home Improvement,fp,1.0,11,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,auroc,0.9722222222222223,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,avg_precision,0.994465654077723,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,accuracy,0.8888888888888888,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,balanced_accuracy,0.8666666666666667,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,tpr_fake,0.9,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,tnr_real,0.8333333333333334,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,tp,27.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,fn,3.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,tn,5.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Toys & Games,fp,1.0,36,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,auroc,0.8840579710144927,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,avg_precision,0.9647921113651177,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,accuracy,0.7894736842105263,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,balanced_accuracy,0.668780193236715,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,tpr_fake,0.9027777777777778,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,tnr_real,0.4347826086956522,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,tp,65.0,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,fn,7.0,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,tn,10.0,95,0.5,20261116-110138_probe_clip-vit-b16
+test@0.5,category=Video Games,fp,13.0,95,0.5,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,auroc,0.8770703933747412,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,avg_precision,0.9528856624632449,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,accuracy,0.5602782071097373,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,balanced_accuracy,0.6979590010990977,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,tpr_fake,0.42386831275720166,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,tnr_real,0.9720496894409938,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,tp,412.0,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,fn,560.0,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,tn,313.0,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,overall,fp,9.0,1294,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=fake_damaged,accuracy,0.42386831275720166,972,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=fake_damaged,tpr_fake,0.42386831275720166,972,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=fake_damaged,tp,412.0,972,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=fake_damaged,fn,560.0,972,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=fake_damaged,tn,0.0,972,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=fake_damaged,fp,0.0,972,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_damaged,accuracy,0.96875,160,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_damaged,tnr_real,0.96875,160,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_damaged,tp,0.0,160,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_damaged,fn,0.0,160,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_damaged,tn,155.0,160,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_damaged,fp,5.0,160,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_undamaged,accuracy,0.9753086419753086,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_undamaged,tnr_real,0.9753086419753086,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_undamaged,tp,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_undamaged,fn,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_undamaged,tn,158.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,subclass=real_undamaged,fp,4.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=gpt-image-2,auroc,0.8410397975615367,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=gpt-image-2,accuracy,0.29012345679012347,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=gpt-image-2,tpr_fake,0.29012345679012347,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=gpt-image-2,tp,47.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=gpt-image-2,fn,115.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=gpt-image-2,tn,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=gpt-image-2,fp,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=grok-imagine-image,auroc,0.8359021547427345,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=grok-imagine-image,accuracy,0.2962962962962963,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=grok-imagine-image,tpr_fake,0.2962962962962963,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=grok-imagine-image,tp,48.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=grok-imagine-image,fn,114.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=grok-imagine-image,tn,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=grok-imagine-image,fp,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=nano-banana-2,auroc,0.8270838125910589,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=nano-banana-2,accuracy,0.32098765432098764,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=nano-banana-2,tpr_fake,0.32098765432098764,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=nano-banana-2,tp,52.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=nano-banana-2,fn,110.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=nano-banana-2,tn,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=nano-banana-2,fp,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-2.0-pro,auroc,0.9356644429108197,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-2.0-pro,accuracy,0.6604938271604939,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-2.0-pro,tpr_fake,0.6604938271604939,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-2.0-pro,tp,107.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-2.0-pro,fn,55.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-2.0-pro,tn,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-2.0-pro,fp,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-edit-max,auroc,0.9346292462234491,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-edit-max,accuracy,0.5987654320987654,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-edit-max,tpr_fake,0.5987654320987654,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-edit-max,tp,97.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-edit-max,fn,65.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-edit-max,tn,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=qwen-image-edit-max,fp,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=wan2.7-image-pro,auroc,0.8881029062188482,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=wan2.7-image-pro,accuracy,0.3765432098765432,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=wan2.7-image-pro,tpr_fake,0.3765432098765432,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=wan2.7-image-pro,tp,61.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=wan2.7-image-pro,fn,101.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=wan2.7-image-pro,tn,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,generator=wan2.7-image-pro,fp,0.0,162,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,auroc,0.8828666350261034,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,avg_precision,0.9581108412327936,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,accuracy,0.5848871442590775,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,balanced_accuracy,0.7197700785740653,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,tpr_fake,0.4599483204134367,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,tnr_real,0.9795918367346939,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,tp,356.0,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,fn,418.0,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,tn,240.0,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=e-commerce,fp,5.0,1019,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,auroc,0.8182720953326714,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,avg_precision,0.8886361728815048,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,accuracy,0.4550898203592814,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,balanced_accuracy,0.5857332009268454,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,tpr_fake,0.22807017543859648,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,tnr_real,0.9433962264150944,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,tp,26.0,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,fn,88.0,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,tn,50.0,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=food,fp,3.0,167,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,auroc,0.9136904761904763,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,avg_precision,0.9678424512428119,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,accuracy,0.49074074074074076,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,balanced_accuracy,0.6577380952380952,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,tpr_fake,0.35714285714285715,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,tnr_real,0.9583333333333334,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,tp,30.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,fn,54.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,tn,23.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,scenario=travel,fp,1.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,auroc,0.9756944444444444,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,avg_precision,0.9887510838597793,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,accuracy,0.6944444444444444,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,balanced_accuracy,0.7708333333333333,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,tpr_fake,0.5416666666666666,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,tnr_real,1.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,tp,13.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,fn,11.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,tn,12.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=All Beauty,fp,0.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,auroc,0.6919191919191919,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,avg_precision,0.9294218144178358,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,accuracy,0.5692307692307692,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,balanced_accuracy,0.7045454545454546,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,tpr_fake,0.5,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,tnr_real,0.9090909090909091,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,tp,27.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,fn,27.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,tn,10.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Amazon Fashion,fp,1.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Appliances,accuracy,1.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Appliances,tnr_real,1.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Appliances,tp,0.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Appliances,fn,0.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Appliances,tn,7.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Appliances,fp,0.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",auroc,0.875,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",avg_precision,0.8825752405668716,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",accuracy,0.42857142857142855,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",balanced_accuracy,0.5,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",tpr_fake,0.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",tnr_real,1.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",tp,0.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",fn,24.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",tn,18.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Arts, Crafts & Sewing",fp,0.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,auroc,0.9699074074074074,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,avg_precision,0.9949147327253508,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,accuracy,0.5476190476190477,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,balanced_accuracy,0.7361111111111112,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,tpr_fake,0.4722222222222222,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,tnr_real,1.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,tp,34.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,fn,38.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,tn,12.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Automotive,fp,0.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Baby Products,accuracy,1.0,6,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Baby Products,tnr_real,1.0,6,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Baby Products,tp,0.0,6,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Baby Products,fn,0.0,6,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Baby Products,tn,6.0,6,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Baby Products,fp,0.0,6,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,auroc,0.9074074074074074,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,avg_precision,0.9835457038565916,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,accuracy,0.3333333333333333,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,balanced_accuracy,0.6111111111111112,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,tpr_fake,0.2222222222222222,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,tnr_real,1.0,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,tp,4.0,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,fn,14.0,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,tn,3.0,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Beauty & Personal Care,fp,0.0,21,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,auroc,0.6018518518518519,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,avg_precision,0.8595129070512701,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,accuracy,0.4166666666666667,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,balanced_accuracy,0.6111111111111112,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,tpr_fake,0.2222222222222222,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,tnr_real,1.0,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,tp,4.0,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,fn,14.0,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,tn,6.0,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Books,fp,0.0,24,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,auroc,0.6666666666666667,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,avg_precision,0.9229207668463221,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,accuracy,0.38095238095238093,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,balanced_accuracy,0.6388888888888888,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,tpr_fake,0.2777777777777778,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,tnr_real,1.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,tp,10.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,fn,26.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,tn,6.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=CDs & Vinyl,fp,0.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,auroc,1.0,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,avg_precision,0.9999999999999999,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,accuracy,0.7027027027027027,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,balanced_accuracy,0.8166666666666667,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,tpr_fake,0.6333333333333333,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,tnr_real,1.0,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,tp,19.0,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,fn,11.0,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,tn,7.0,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Cell Phones & Accessories,fp,0.0,37,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",auroc,0.9481481481481481,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",avg_precision,0.9904019629025613,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",accuracy,0.71875,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",balanced_accuracy,0.8333333333333333,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",tpr_fake,0.6666666666666666,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",tnr_real,1.0,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",tp,72.0,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",fn,36.0,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",tn,20.0,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Clothing, Shoes & Jewelry",fp,0.0,128,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",auroc,0.7637292464878671,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",avg_precision,0.8323839325599467,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",accuracy,0.43373493975903615,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",balanced_accuracy,0.5488505747126436,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",tpr_fake,0.16666666666666666,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",tnr_real,0.9310344827586207,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",tp,9.0,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",fn,45.0,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",tn,27.0,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Delivery, Pickup & Dine-Out",fp,2.0,83,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,auroc,0.7866666666666667,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,avg_precision,0.9169147071327817,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,accuracy,0.4,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,balanced_accuracy,0.6,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,tpr_fake,0.2,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,tnr_real,1.0,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,tp,6.0,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,fn,24.0,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,tn,10.0,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Electronics,fp,0.0,40,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,auroc,0.8777777777777778,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,avg_precision,0.9331429666657464,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,accuracy,0.47619047619047616,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,balanced_accuracy,0.6208333333333333,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,tpr_fake,0.2833333333333333,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,tnr_real,0.9583333333333334,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,tp,17.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,fn,43.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,tn,23.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Grocery & Gourmet Food,fp,1.0,84,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,auroc,0.9030303030303031,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,avg_precision,0.8979418733125338,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,accuracy,0.7115384615384616,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,balanced_accuracy,0.7378787878787878,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,tpr_fake,0.5666666666666667,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,tnr_real,0.9090909090909091,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,tp,17.0,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,fn,13.0,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,tn,20.0,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Handmade Products,fp,2.0,52,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,auroc,0.9642857142857142,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,avg_precision,0.9935768642579275,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,accuracy,0.58,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,balanced_accuracy,0.75,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,tpr_fake,0.5,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,tnr_real,1.0,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,tp,21.0,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,fn,21.0,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,tn,8.0,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Household,fp,0.0,50,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,auroc,0.9861111111111112,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,avg_precision,0.9977664067576348,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,accuracy,0.30952380952380953,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,balanced_accuracy,0.5972222222222222,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,tpr_fake,0.19444444444444445,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,tnr_real,1.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,tp,7.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,fn,29.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,tn,6.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Health & Personal Care,fp,0.0,42,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,auroc,0.9861111111111112,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,avg_precision,0.9967948717948716,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,accuracy,0.5333333333333333,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,balanced_accuracy,0.7083333333333334,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,tpr_fake,0.4166666666666667,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,tnr_real,1.0,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,tp,10.0,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,fn,14.0,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,tn,6.0,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Home & Kitchen,fp,0.0,30,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,auroc,0.9136904761904763,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,avg_precision,0.9678424512428119,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,accuracy,0.49074074074074076,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,balanced_accuracy,0.6577380952380952,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,tpr_fake,0.35714285714285715,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,tnr_real,0.9583333333333334,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,tp,30.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,fn,54.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,tn,23.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Hotels & Accommodations,fp,1.0,108,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,auroc,0.8787878787878788,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,avg_precision,0.9549434913737028,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,accuracy,0.34146341463414637,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,balanced_accuracy,0.55,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,tpr_fake,0.1,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,tnr_real,1.0,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,tp,3.0,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,fn,27.0,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,tn,11.0,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Industrial & Scientific,fp,0.0,41,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,auroc,1.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,avg_precision,1.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,accuracy,0.5714285714285714,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,balanced_accuracy,0.75,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,tpr_fake,0.5,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,tnr_real,1.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,tp,3.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,fn,3.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,tn,1.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Magazine Subscriptions,fp,0.0,7,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,auroc,1.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,avg_precision,1.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,accuracy,1.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,balanced_accuracy,1.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,tpr_fake,1.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,tnr_real,1.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,tp,6.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,fn,0.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,tn,3.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Musical Instruments,fp,0.0,9,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,auroc,0.9444444444444445,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,avg_precision,0.9872760042894683,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,accuracy,0.5777777777777777,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,balanced_accuracy,0.7361111111111112,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,tpr_fake,0.4722222222222222,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,tnr_real,1.0,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,tp,17.0,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,fn,19.0,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,tn,9.0,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Office Products,fp,0.0,45,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",auroc,0.932712215320911,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",avg_precision,0.9672383138461431,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",accuracy,0.8,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",balanced_accuracy,0.8452380952380952,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",tpr_fake,0.6904761904761905,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",tnr_real,1.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",tp,29.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",fn,13.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",tn,23.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,"category=Patio, Lawn & Garden",fp,0.0,65,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Sports & Outdoors,accuracy,1.0,4,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Sports & Outdoors,tnr_real,1.0,4,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Sports & Outdoors,tp,0.0,4,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Sports & Outdoors,fn,0.0,4,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Sports & Outdoors,tn,4.0,4,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Sports & Outdoors,fp,0.0,4,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,auroc,0.8,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,avg_precision,0.7345238095238095,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,accuracy,0.9090909090909091,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,balanced_accuracy,0.9,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,tpr_fake,1.0,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,tnr_real,0.8,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,tp,6.0,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,fn,0.0,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,tn,4.0,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Tools & Home Improvement,fp,1.0,11,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,auroc,0.9722222222222223,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,avg_precision,0.994465654077723,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,accuracy,0.16666666666666666,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,balanced_accuracy,0.5,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,tpr_fake,0.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,tnr_real,1.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,tp,0.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,fn,30.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,tn,6.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Toys & Games,fp,0.0,36,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,auroc,0.8840579710144927,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,avg_precision,0.9647921113651177,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,accuracy,0.7368421052631579,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,balanced_accuracy,0.8115942028985508,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,tpr_fake,0.6666666666666666,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,tnr_real,0.9565217391304348,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,tp,48.0,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,fn,24.0,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,tn,22.0,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+test@fpr5,category=Video Games,fp,1.0,95,0.8006737232208252,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,auroc,0.8537018537018538,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,avg_precision,0.9447042802654902,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,accuracy,0.762157382847038,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,balanced_accuracy,0.7658175158175158,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,tpr_fake,0.7587412587412588,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,tnr_real,0.7728937728937729,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,tp,651.0,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,fn,207.0,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,tn,211.0,1131,0.5,20261116-110138_probe_clip-vit-b16
+val@0.5,overall,fp,62.0,1131,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,auroc,0.8923842752345168,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,avg_precision,0.9610238226989247,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,accuracy,0.7666151468315301,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,balanced_accuracy,0.7999993609896991,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,tpr_fake,0.7335390946502057,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,tnr_real,0.8664596273291926,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,tp,713.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,fn,259.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,tn,279.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,overall,fp,43.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=fake_damaged,accuracy,0.7335390946502057,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=fake_damaged,tpr_fake,0.7335390946502057,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=fake_damaged,tp,713.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=fake_damaged,fn,259.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=fake_damaged,tn,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=fake_damaged,fp,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_damaged,accuracy,0.88125,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_damaged,tnr_real,0.88125,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_damaged,tn,141.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_damaged,fp,19.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_undamaged,accuracy,0.8518518518518519,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_undamaged,tnr_real,0.8518518518518519,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_undamaged,tn,138.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,subclass=real_undamaged,fp,24.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=gpt-image-2,auroc,0.8485353883904608,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=gpt-image-2,accuracy,0.6111111111111112,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=gpt-image-2,tpr_fake,0.6111111111111112,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=gpt-image-2,tp,99.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=gpt-image-2,fn,63.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=grok-imagine-image,auroc,0.8509125067096082,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=grok-imagine-image,accuracy,0.6481481481481481,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=grok-imagine-image,tpr_fake,0.6481481481481481,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=grok-imagine-image,tp,105.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=grok-imagine-image,fn,57.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=nano-banana-2,auroc,0.8711946936584618,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=nano-banana-2,accuracy,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=nano-banana-2,tpr_fake,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=nano-banana-2,tp,110.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=nano-banana-2,fn,52.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-2.0-pro,auroc,0.9426232650870332,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-2.0-pro,accuracy,0.8641975308641975,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-2.0-pro,tpr_fake,0.8641975308641975,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-2.0-pro,tp,140.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-2.0-pro,fn,22.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-edit-max,auroc,0.9491028295376123,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-edit-max,accuracy,0.8518518518518519,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-edit-max,tpr_fake,0.8518518518518519,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-edit-max,tp,138.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-edit-max,fn,24.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=wan2.7-image-pro,auroc,0.8919369680239245,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=wan2.7-image-pro,accuracy,0.7469135802469136,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=wan2.7-image-pro,tpr_fake,0.7469135802469136,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=wan2.7-image-pro,tp,121.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=wan2.7-image-pro,fn,41.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:crop_80,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,auroc,0.8376530429670526,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,avg_precision,0.9348563779303253,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,accuracy,0.6947449768160742,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,balanced_accuracy,0.743852720905861,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,tpr_fake,0.6460905349794238,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,tnr_real,0.8416149068322981,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,tp,628.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,fn,344.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,tn,271.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,overall,fp,51.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=fake_damaged,accuracy,0.6460905349794238,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=fake_damaged,tpr_fake,0.6460905349794238,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=fake_damaged,tp,628.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=fake_damaged,fn,344.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=fake_damaged,tn,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=fake_damaged,fp,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_damaged,accuracy,0.8625,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_damaged,tnr_real,0.8625,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_damaged,tn,138.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_damaged,fp,22.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_undamaged,accuracy,0.8209876543209876,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_undamaged,tnr_real,0.8209876543209876,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_undamaged,tn,133.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,subclass=real_undamaged,fp,29.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=gpt-image-2,auroc,0.773272755156813,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=gpt-image-2,accuracy,0.48148148148148145,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=gpt-image-2,tpr_fake,0.48148148148148145,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=gpt-image-2,tp,78.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=gpt-image-2,fn,84.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=grok-imagine-image,auroc,0.7728126677402041,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=grok-imagine-image,accuracy,0.5185185185185185,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=grok-imagine-image,tpr_fake,0.5185185185185185,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=grok-imagine-image,tp,84.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=grok-imagine-image,fn,78.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=nano-banana-2,auroc,0.7994785675945097,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=nano-banana-2,accuracy,0.5493827160493827,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=nano-banana-2,tpr_fake,0.5493827160493827,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=nano-banana-2,tp,89.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=nano-banana-2,fn,73.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-2.0-pro,auroc,0.8991833448355188,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-2.0-pro,accuracy,0.7716049382716049,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-2.0-pro,tpr_fake,0.7716049382716049,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-2.0-pro,tp,125.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-2.0-pro,fn,37.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-edit-max,auroc,0.900103519668737,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-edit-max,accuracy,0.7901234567901234,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-edit-max,tpr_fake,0.7901234567901234,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-edit-max,tp,128.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-edit-max,fn,34.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=wan2.7-image-pro,auroc,0.8810674028065333,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=wan2.7-image-pro,accuracy,0.7654320987654321,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=wan2.7-image-pro,tpr_fake,0.7654320987654321,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=wan2.7-image-pro,tp,124.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=wan2.7-image-pro,fn,38.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q70,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,auroc,0.8758418960713648,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,avg_precision,0.952170825723499,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,accuracy,0.7727975270479135,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,balanced_accuracy,0.7771164021164021,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,tpr_fake,0.7685185185185185,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,tnr_real,0.7857142857142857,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,tp,747.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,fn,225.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,tn,253.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,overall,fp,69.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=fake_damaged,accuracy,0.7685185185185185,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=fake_damaged,tpr_fake,0.7685185185185185,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=fake_damaged,tp,747.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=fake_damaged,fn,225.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=fake_damaged,tn,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=fake_damaged,fp,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_damaged,accuracy,0.83125,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_damaged,tnr_real,0.83125,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_damaged,tn,133.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_damaged,fp,27.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_undamaged,accuracy,0.7407407407407407,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_undamaged,tnr_real,0.7407407407407407,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_undamaged,tn,120.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,subclass=real_undamaged,fp,42.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=gpt-image-2,auroc,0.8256460394141553,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=gpt-image-2,accuracy,0.654320987654321,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=gpt-image-2,tpr_fake,0.654320987654321,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=gpt-image-2,tp,106.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=gpt-image-2,fn,56.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=grok-imagine-image,auroc,0.8326240318993943,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=grok-imagine-image,accuracy,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=grok-imagine-image,tpr_fake,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=grok-imagine-image,tp,110.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=grok-imagine-image,fn,52.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=nano-banana-2,auroc,0.8340713902308106,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=nano-banana-2,accuracy,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=nano-banana-2,tpr_fake,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=nano-banana-2,tp,110.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=nano-banana-2,fn,52.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-2.0-pro,auroc,0.9326930450118855,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-2.0-pro,accuracy,0.8888888888888888,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-2.0-pro,tpr_fake,0.8888888888888888,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-2.0-pro,tp,144.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-2.0-pro,fn,18.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-edit-max,auroc,0.9363737443447588,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-edit-max,accuracy,0.8950617283950617,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-edit-max,tpr_fake,0.8950617283950617,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-edit-max,tp,145.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-edit-max,fn,17.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=wan2.7-image-pro,auroc,0.8936431255271835,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=wan2.7-image-pro,accuracy,0.8148148148148148,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=wan2.7-image-pro,tpr_fake,0.8148148148148148,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=wan2.7-image-pro,tp,132.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=wan2.7-image-pro,fn,30.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:jpeg_q85,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,auroc,0.8701467167650742,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,avg_precision,0.9498747707184604,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,accuracy,0.7774343122102009,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,balanced_accuracy,0.7791644301306138,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,tpr_fake,0.7757201646090535,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,tnr_real,0.782608695652174,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,tp,754.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,fn,218.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,tn,252.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,overall,fp,70.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=fake_damaged,accuracy,0.7757201646090535,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=fake_damaged,tpr_fake,0.7757201646090535,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=fake_damaged,tp,754.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=fake_damaged,fn,218.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=fake_damaged,tn,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=fake_damaged,fp,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_damaged,accuracy,0.825,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_damaged,tnr_real,0.825,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_damaged,tn,132.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_damaged,fp,28.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_undamaged,accuracy,0.7407407407407407,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_undamaged,tnr_real,0.7407407407407407,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_undamaged,tn,120.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,subclass=real_undamaged,fp,42.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=gpt-image-2,auroc,0.8246683536538609,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=gpt-image-2,accuracy,0.6666666666666666,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=gpt-image-2,tpr_fake,0.6666666666666666,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=gpt-image-2,tp,108.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=gpt-image-2,fn,54.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=grok-imagine-image,auroc,0.8242466068553025,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=grok-imagine-image,accuracy,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=grok-imagine-image,tpr_fake,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=grok-imagine-image,tp,110.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=grok-imagine-image,fn,52.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=nano-banana-2,auroc,0.8237673491296679,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=nano-banana-2,accuracy,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=nano-banana-2,tpr_fake,0.6790123456790124,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=nano-banana-2,tp,110.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=nano-banana-2,fn,52.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-2.0-pro,auroc,0.9305843110190937,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-2.0-pro,accuracy,0.8888888888888888,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-2.0-pro,tpr_fake,0.8888888888888888,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-2.0-pro,tp,144.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-2.0-pro,fn,18.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-edit-max,auroc,0.9301242236024844,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-edit-max,accuracy,0.8888888888888888,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-edit-max,tpr_fake,0.8888888888888888,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-edit-max,tp,144.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-edit-max,fn,18.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=wan2.7-image-pro,auroc,0.887489456330036,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=wan2.7-image-pro,accuracy,0.8518518518518519,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=wan2.7-image-pro,tpr_fake,0.8518518518518519,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=wan2.7-image-pro,tp,138.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=wan2.7-image-pro,fn,24.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:resize_0.5,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,auroc,0.8768020090483858,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,avg_precision,0.9530780033773563,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,accuracy,0.7851622874806801,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,balanced_accuracy,0.7832700713135496,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,tpr_fake,0.7870370370370371,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,tnr_real,0.7795031055900621,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,tp,765.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,fn,207.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,tn,251.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,overall,fp,71.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=fake_damaged,accuracy,0.7870370370370371,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=fake_damaged,tpr_fake,0.7870370370370371,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=fake_damaged,tp,765.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=fake_damaged,fn,207.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=fake_damaged,tn,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=fake_damaged,fp,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_damaged,accuracy,0.8125,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_damaged,tnr_real,0.8125,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_damaged,tn,130.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_damaged,fp,30.0,160,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_undamaged,accuracy,0.7469135802469136,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_undamaged,tnr_real,0.7469135802469136,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_undamaged,tn,121.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,subclass=real_undamaged,fp,41.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=gpt-image-2,auroc,0.8373399279196381,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=gpt-image-2,accuracy,0.7283950617283951,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=gpt-image-2,tpr_fake,0.7283950617283951,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=gpt-image-2,tp,118.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=gpt-image-2,fn,44.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=grok-imagine-image,auroc,0.8328540756076986,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=grok-imagine-image,accuracy,0.6666666666666666,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=grok-imagine-image,tpr_fake,0.6666666666666666,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=grok-imagine-image,tp,108.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=grok-imagine-image,fn,54.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=nano-banana-2,auroc,0.8278314546430487,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=nano-banana-2,accuracy,0.6975308641975309,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=nano-banana-2,tpr_fake,0.6975308641975309,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=nano-banana-2,tp,113.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=nano-banana-2,fn,49.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-2.0-pro,auroc,0.9373322597960279,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-2.0-pro,accuracy,0.9012345679012346,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-2.0-pro,tpr_fake,0.9012345679012346,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-2.0-pro,tp,146.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-2.0-pro,fn,16.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-edit-max,auroc,0.9367188099072157,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-edit-max,accuracy,0.9012345679012346,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-edit-max,tpr_fake,0.9012345679012346,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-edit-max,tp,146.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-edit-max,fn,16.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=wan2.7-image-pro,auroc,0.8887355264166859,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=wan2.7-image-pro,accuracy,0.8271604938271605,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=wan2.7-image-pro,tpr_fake,0.8271604938271605,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=wan2.7-image-pro,tp,134.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=wan2.7-image-pro,fn,28.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+robust:screenshot,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,auroc,0.6842969608670092,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,avg_precision,0.827093621276018,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,accuracy,0.8377125193199382,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,balanced_accuracy,0.6842969608670092,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,tpr_fake,0.9897119341563786,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,tnr_real,0.3788819875776398,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,tp,962.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,fn,10.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,tn,122.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,fp,200.0,1294,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=fake_damaged,accuracy,0.9897119341563786,972,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=fake_damaged,tpr_fake,0.9897119341563786,972,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=fake_damaged,tp,962.0,972,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=fake_damaged,fn,10.0,972,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=fake_damaged,tn,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=fake_damaged,fp,0.0,972,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_damaged,accuracy,0.45625,160,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_damaged,tnr_real,0.45625000000000004,160,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_damaged,tn,73.0,160,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_damaged,fp,87.0,160,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_undamaged,accuracy,0.30246913580246915,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_undamaged,tnr_real,0.30246913580246915,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_undamaged,tn,49.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,subclass=real_undamaged,fp,113.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=gpt-image-2,auroc,0.68944099378882,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=gpt-image-2,accuracy,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=gpt-image-2,tpr_fake,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=gpt-image-2,tp,162.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=gpt-image-2,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=grok-imagine-image,auroc,0.6647496357641285,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=grok-imagine-image,accuracy,0.9506172839506173,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=grok-imagine-image,tpr_fake,0.9506172839506173,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=grok-imagine-image,tp,154.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=grok-imagine-image,fn,8.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=nano-banana-2,auroc,0.68944099378882,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=nano-banana-2,accuracy,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=nano-banana-2,tpr_fake,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=nano-banana-2,tp,162.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=nano-banana-2,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-2.0-pro,auroc,0.68944099378882,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-2.0-pro,accuracy,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-2.0-pro,tpr_fake,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-2.0-pro,tp,162.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-2.0-pro,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-edit-max,auroc,0.68944099378882,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-edit-max,accuracy,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-edit-max,tpr_fake,1.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-edit-max,tp,162.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-edit-max,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=wan2.7-image-pro,auroc,0.6832681542826471,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=wan2.7-image-pro,accuracy,0.9876543209876543,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=wan2.7-image-pro,tpr_fake,0.9876543209876543,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=wan2.7-image-pro,tp,160.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=wan2.7-image-pro,fn,2.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+pipeline,overall,score_auroc,0.9492689722158321,1294,,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,auroc,0.7827812284334024,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,avg_precision,0.6255197564421833,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,accuracy,0.7334710743801653,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,balanced_accuracy,0.6862012115635304,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,tpr_fake,0.5432098765432098,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,tnr_real,0.829192546583851,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,tp,88.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,fn,74.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,tn,267.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,overall,fp,55.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=fake_damaged,accuracy,0.5432098765432098,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=fake_damaged,tpr_fake,0.5432098765432098,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=fake_damaged,tp,88.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=fake_damaged,fn,74.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=fake_damaged,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=fake_damaged,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_damaged,accuracy,0.8375,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_damaged,tnr_real,0.8375,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_damaged,tn,134.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_damaged,fp,26.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_undamaged,accuracy,0.8209876543209876,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_undamaged,tnr_real,0.8209876543209876,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_undamaged,tn,133.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,subclass=real_undamaged,fp,29.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,generator=gpt-image-2,auroc,0.7827812284334024,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,generator=gpt-image-2,accuracy,0.5432098765432098,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,generator=gpt-image-2,tpr_fake,0.5432098765432098,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,generator=gpt-image-2,tp,88.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,generator=gpt-image-2,fn,74.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,generator=gpt-image-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:gpt-image-2,generator=gpt-image-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,auroc,0.8171727628249368,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,avg_precision,0.7133198968109652,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,accuracy,0.7396694214876033,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,balanced_accuracy,0.7107967180430949,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,tpr_fake,0.6234567901234568,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,tnr_real,0.7981366459627329,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,tp,101.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,fn,61.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,tn,257.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,overall,fp,65.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=fake_damaged,accuracy,0.6234567901234568,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=fake_damaged,tpr_fake,0.6234567901234568,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=fake_damaged,tp,101.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=fake_damaged,fn,61.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=fake_damaged,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=fake_damaged,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_damaged,accuracy,0.8375,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_damaged,tnr_real,0.8375,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_damaged,tn,134.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_damaged,fp,26.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_undamaged,accuracy,0.7592592592592593,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_undamaged,tnr_real,0.7592592592592593,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_undamaged,tn,123.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,subclass=real_undamaged,fp,39.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,generator=grok-imagine-image,auroc,0.8171727628249368,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,generator=grok-imagine-image,accuracy,0.6234567901234568,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,generator=grok-imagine-image,tpr_fake,0.6234567901234568,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,generator=grok-imagine-image,tp,101.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,generator=grok-imagine-image,fn,61.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,generator=grok-imagine-image,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:grok-imagine-image,generator=grok-imagine-image,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,auroc,0.7934399202515146,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,avg_precision,0.6774002063006962,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,accuracy,0.7396694214876033,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,balanced_accuracy,0.7077294685990339,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,tpr_fake,0.6111111111111112,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,tnr_real,0.8043478260869565,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,tp,99.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,fn,63.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,tn,259.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,overall,fp,63.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=fake_damaged,accuracy,0.6111111111111112,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=fake_damaged,tpr_fake,0.6111111111111112,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=fake_damaged,tp,99.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=fake_damaged,fn,63.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=fake_damaged,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=fake_damaged,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_damaged,accuracy,0.825,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_damaged,tnr_real,0.825,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_damaged,tn,132.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_damaged,fp,28.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_undamaged,accuracy,0.7839506172839507,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_undamaged,tnr_real,0.7839506172839507,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_undamaged,tn,127.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,subclass=real_undamaged,fp,35.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,generator=nano-banana-2,auroc,0.7934399202515146,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,generator=nano-banana-2,accuracy,0.6111111111111112,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,generator=nano-banana-2,tpr_fake,0.6111111111111112,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,generator=nano-banana-2,tp,99.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,generator=nano-banana-2,fn,63.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,generator=nano-banana-2,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:nano-banana-2,generator=nano-banana-2,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,auroc,0.9303159266927382,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,avg_precision,0.8913404151243136,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,accuracy,0.8181818181818182,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,balanced_accuracy,0.8326815428264704,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,tpr_fake,0.8765432098765432,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,tnr_real,0.7888198757763976,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,tp,142.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,fn,20.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,tn,254.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,overall,fp,68.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=fake_damaged,accuracy,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=fake_damaged,tpr_fake,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=fake_damaged,tp,142.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=fake_damaged,fn,20.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=fake_damaged,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=fake_damaged,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_damaged,accuracy,0.825,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_damaged,tnr_real,0.825,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_damaged,tn,132.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_damaged,fp,28.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_undamaged,accuracy,0.7530864197530864,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_undamaged,tnr_real,0.7530864197530864,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_undamaged,tn,122.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,subclass=real_undamaged,fp,40.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,generator=qwen-image-2.0-pro,auroc,0.9303159266927382,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,generator=qwen-image-2.0-pro,accuracy,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,generator=qwen-image-2.0-pro,tpr_fake,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,generator=qwen-image-2.0-pro,tp,142.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,generator=qwen-image-2.0-pro,fn,20.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,generator=qwen-image-2.0-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-2.0-pro,generator=qwen-image-2.0-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,auroc,0.9177210336630627,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,avg_precision,0.8600524480882777,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,accuracy,0.8119834710743802,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,balanced_accuracy,0.8280231577333026,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,tpr_fake,0.8765432098765432,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,tnr_real,0.7795031055900621,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,tp,142.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,fn,20.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,tn,251.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,overall,fp,71.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=fake_damaged,accuracy,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=fake_damaged,tpr_fake,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=fake_damaged,tp,142.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=fake_damaged,fn,20.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=fake_damaged,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=fake_damaged,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_damaged,accuracy,0.81875,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_damaged,tnr_real,0.81875,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_damaged,tn,131.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_damaged,fp,29.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_undamaged,accuracy,0.7407407407407407,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_undamaged,tnr_real,0.7407407407407407,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_undamaged,tn,120.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,subclass=real_undamaged,fp,42.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,generator=qwen-image-edit-max,auroc,0.9177210336630627,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,generator=qwen-image-edit-max,accuracy,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,generator=qwen-image-edit-max,tpr_fake,0.8765432098765432,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,generator=qwen-image-edit-max,tp,142.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,generator=qwen-image-edit-max,fn,20.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,generator=qwen-image-edit-max,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:qwen-image-edit-max,generator=qwen-image-edit-max,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,auroc,0.8704087109884211,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,avg_precision,0.7794139929186898,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,accuracy,0.7892561983471075,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,balanced_accuracy,0.7894716662832605,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,tpr_fake,0.7901234567901234,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,tnr_real,0.7888198757763976,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,tp,128.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,fn,34.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,tn,254.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,overall,fp,68.0,484,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=fake_damaged,accuracy,0.7901234567901234,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=fake_damaged,tpr_fake,0.7901234567901234,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=fake_damaged,tp,128.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=fake_damaged,fn,34.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=fake_damaged,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=fake_damaged,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_damaged,accuracy,0.81875,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_damaged,tnr_real,0.81875,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_damaged,tp,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_damaged,fn,0.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_damaged,tn,131.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_damaged,fp,29.0,160,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_undamaged,accuracy,0.7592592592592593,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_undamaged,tnr_real,0.7592592592592593,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_undamaged,tp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_undamaged,fn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_undamaged,tn,123.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,subclass=real_undamaged,fp,39.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,generator=wan2.7-image-pro,auroc,0.8704087109884211,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,generator=wan2.7-image-pro,accuracy,0.7901234567901234,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,generator=wan2.7-image-pro,tpr_fake,0.7901234567901234,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,generator=wan2.7-image-pro,tp,128.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,generator=wan2.7-image-pro,fn,34.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,generator=wan2.7-image-pro,tn,0.0,162,0.5,20261116-110138_probe_clip-vit-b16
+logo:wan2.7-image-pro,generator=wan2.7-image-pro,fp,0.0,162,0.5,20261116-110138_probe_clip-vit-b16

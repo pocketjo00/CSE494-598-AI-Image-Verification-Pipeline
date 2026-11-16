@@ -3,8 +3,9 @@
 A layered pipeline that checks whether evidence images (e.g. refund-claim photos) are
 AI-generated or manipulated. It's evaluated on [FraudBench](https://huggingface.co/datasets/TristanYan/FraudBench).
 
-This repo implements **Stage 1, intake / chain of custody**, and **Stage 2, metadata triage**.
-Both feed a shared risk score that the AI-image classifier (Stage 3) plugs into later.
+This repo implements **Stage 1, intake / chain of custody**, **Stage 2, metadata triage**, and
+**Stage 3, the AI-image classifier** (a CLIP linear probe, plus a hook for evaluating outside detectors like CO-SPY).
+All three feed one shared risk score that routes each image.
 
 ```
 submission ─► 1. intake ─────────► 2. metadata triage ─────────────► risk fusion ─► route
@@ -67,6 +68,64 @@ How it works:
 **Splitting:** pass `source_group` as `groups=` to `GroupShuffleSplit`. Every fake shares the group of
 the real photo it was edited from, so a fake and its original can't land in different splits.
 
+## Stage 3: AI-image classifier
+
+```bash
+scripts/run_step3.sh          # everything below, in order; safe to re-run (cached steps are skipped)
+```
+
+| step | command | what it does |
+|---|---|---|
+| 1 | `python -m pipeline normalize` | Re-encodes every image the same way: RGB, short side 512, JPEG Q90, no metadata. This removes the format/size shortcut (see the audit results below). → `data/normalized/` |
+| 2 | `python -m pipeline split` | 70/15/15 train/val/test, grouped by `source_group` so a fake never lands in a different split from its original. → `data/splits.csv` |
+| 3 | `python -m pipeline embed --backbone clip-vit-l14 --robustness` | Frozen CLIP embeddings, cached as `.npz`. `--robustness` also embeds the test split after JPEG Q70/Q85, a 0.5× resize, an 80% crop and a screenshot. → `data/embeddings/` |
+| 4 | `python -m pipeline train-probe --backbone clip-vit-l14` | Logistic regression on the embeddings. C is picked on val, probabilities are calibrated on val, then it evaluates: test metrics, per generator / category, robustness, leave-one-generator-out retraining, a shortcut check, and the full pipeline (metadata + classifier → route) on the original files. → `runs/<run_id>/` |
+| 5 | `python -m pipeline import-preds --name cospy --preds cospy.csv` | Evaluates an outside detector's predictions (columns `image_id,prob`, optionally `prob_<perturbation>`) with the same metrics and reports. |
+| 6 | `python -m pipeline report` | Rebuilds the cross-run index, workbook and summary. |
+
+Backbones: `clip-vit-l14` (the UnivFD setup, main model), `clip-vit-b16` (about 4× faster), `dinov2-vitb14`.
+
+**Speed on a Mac:** recent PyTorch builds crash on the Apple GPU (MPS) under macOS 14, so `embed` tests MPS
+in a subprocess and falls back to the CPU. On an M2 the CPU runs ViT-B/16 at about 14 img/s and ViT-L/14
+at about 3 img/s, so a full ViT-L/14 run with robustness variants takes a bit over an hour. To force a device, set `PIPELINE_DEVICE=cpu|mps|cuda`.
+
+### Analyze any image (no labels, no review needed)
+
+```bash
+python -m pipeline analyze photo.jpg other.png                  # uses the latest trained probe
+python -m pipeline analyze photo.jpg --claim-date 2026-03-02    # optional: enables the date checks
+python -m pipeline analyze photo.jpg --json --custody data/custody/custody_log.jsonl
+```
+
+Prints the route (auto-approve / human review / reject), the risk score, the classifier's p(AI) and every piece of evidence that moved the score.
+
+### Where results go
+
+Every `train-probe` or `import-preds` call creates a new folder, so no run overwrites another:
+
+```
+runs/
+  <run_id>/                    e.g. 20261116-120501_probe_clip-vit-l14
+    results.xlsx               one workbook per run. Sheets: Summary, Metrics, Per generator, Per category,
+                               Robustness, Leave-one-gen-out, Layer catches, Errors, Predictions, Config
+    summary.md                 readable write-up of this run
+    predictions.csv            one row per image: split, p(AI), decision, held-out-generator p, perturbed p,
+                               metadata route, final pipeline route and score
+    metrics.csv                every metric in long format (eval_set, group, metric, value, n, threshold)
+    layer_catch.csv            which layer flagged each subclass/generator, and whether the final route was right
+    config.json                backbone, C, thresholds, split seed, git commit, counts
+    probe.joblib               the trained model (used by `analyze`)
+  runs_index.csv               one row per run with headline numbers
+  all_runs.xlsx                Runs, Per-generator TPR across runs, All metrics (every run stacked)
+  SUMMARY.md                   comparison table across all runs + best run
+```
+
+**Metrics.** Fakes outnumber reals about 3:1, so the headline numbers are AUROC and balanced accuracy.
+Real-damaged TNR (the share of honest damage photos that pass) gets its own column, because flagging those is the costly mistake.
+`test@fpr5` uses a threshold set for 5% false positives on validation reals.
+The **layer-catch** table answers what each layer caught even when the final answer was wrong: for every subclass and generator,
+it shows the share flagged by metadata only, classifier only, both, or neither, plus "final wrong but a layer flagged it".
+
 ## How the risk score works (`pipeline/risk.py`)
 
 Each check emits **findings** with stable codes (e.g. `provenance.c2pa_ai_generated`) and no weights.
@@ -78,6 +137,8 @@ logit(risk) = prior_logodds + clip(Σ metadata LLRs, -1, +8) + w · logit(p_clas
 
 - **Metadata can only lower suspicion a little** (capped at −1), because present metadata is easy to forge and missing metadata proves nothing. `exif.absent` has weight 0.
 - **Without the classifier score, nothing is auto-approved.** The route stays `pending_classifier` unless a finding forces `reject` (a C2PA manifest declaring AI generation) or `human_review` (custody hash mismatch, C2PA integrity failure, file won't decode).
+- **The classifier alone can't auto-reject.** If only the classifier is suspicious (metadata adds nothing), a score above the reject threshold goes to `human_review` instead, because classifier mistakes land on honest customers. Set `classifier_can_reject: true` in a risk config to change this.
+- The classifier's probability is calibrated at a 50/50 prior (balanced Platt scaling on val), so the real-world base rate lives only in `prior_logodds`.
 - The weights are hand-set starting values. After screening the validation split, fit them with `risk.fit_weights()` on the `f:*` columns, save with `RiskConfig.to_json()`, and rerun `screen --risk-config weights.json`.
 
 ## Results on the "All Beauty" slice (230 images)

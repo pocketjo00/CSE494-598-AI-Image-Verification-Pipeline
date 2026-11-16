@@ -1,0 +1,129 @@
+import io
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+from PIL import Image
+
+from pipeline.classifier.evaluate import binary_metrics, grouped_metrics, layer_catch_table
+from pipeline.classifier.preprocess import PERTURBATIONS, normalize, normalize_bytes
+from pipeline.classifier.probe import train_probe
+from pipeline.classifier.runs import rebuild_index, write_run
+from pipeline.classifier.splits import make_splits
+
+from .test_pipeline import photo
+
+GENS = ["g1", "g2", "g3"]
+
+
+def fake_rows(n_groups=60, seed=0):
+    rng = np.random.default_rng(seed)
+    rows = []
+    for g in range(n_groups):
+        grp = f"cat|Positive|Review_{g:03d}"
+        rows.append({"image_id": f"real_{g}", "y": "0", "label": "real", "subclass": "real_undamaged",
+                     "generator": "", "source_group": grp, "scenario": "e-commerce", "category": "cat"})
+        for gen in GENS:
+            rows.append({"image_id": f"{gen}_{g}", "y": "1", "label": "fake", "subclass": "fake_damaged",
+                         "generator": gen, "source_group": grp, "scenario": "e-commerce", "category": "cat"})
+        rows.append({"image_id": f"dmg_{g}", "y": "0", "label": "real", "subclass": "real_damaged", "generator": "",
+                     "source_group": f"cat|Negative|Review_{g:03d}", "scenario": "e-commerce", "category": "cat"})
+    rng.shuffle(rows)
+    return rows
+
+
+def test_splits_keep_groups_together():
+    rows = fake_rows()
+    split = make_splits(rows, seed=1)
+    by_group = {}
+    for r in rows:
+        by_group.setdefault(r["source_group"], set()).add(split[r["image_id"]])
+    assert all(len(s) == 1 for s in by_group.values())
+    counts = pd.Series(split).value_counts(normalize=True)
+    assert 0.6 < counts["train"] < 0.8 and set(counts.index) == {"train", "val", "test"}
+
+
+def test_normalize_is_identical_on_disk_and_in_memory(tmp_path):
+    im = photo(900, 700)
+    p = tmp_path / "n.jpg"
+    p.write_bytes(normalize_bytes(im))
+    a = np.asarray(Image.open(p).convert("RGB"))
+    b = np.asarray(normalize(im))
+    assert a.shape == b.shape and (a == b).all()
+    assert a.shape[:2] == (512, 512)
+    assert not Image.open(p).info.get("exif")
+
+
+def test_normalize_hides_format():
+    im = photo(1024, 1024)
+    png, jpg = io.BytesIO(), io.BytesIO()
+    im.save(png, "PNG")
+    im.save(jpg, "JPEG", quality=75)
+    a = normalize_bytes(Image.open(png))
+    b = normalize_bytes(Image.open(jpg))
+    assert a[:3] == b[:3] == b"\xff\xd8\xff"            # both now JPEG
+    assert Image.open(io.BytesIO(a)).size == Image.open(io.BytesIO(b)).size == (512, 512)
+
+
+def test_normalize_hides_aspect_ratio():
+    for w, h in ((683, 512), (677, 512), (512, 1300), (900, 900)):
+        assert Image.open(io.BytesIO(normalize_bytes(photo(w, h)))).size == (512, 512)
+
+
+@pytest.mark.parametrize("name", list(PERTURBATIONS))
+def test_perturbations_run(name):
+    out = PERTURBATIONS[name](photo(400, 300))
+    assert out.size[0] > 0
+
+
+def test_probe_learns_and_calibrates():
+    rng = np.random.default_rng(0)
+    def data(n):
+        y = rng.integers(0, 2, n)
+        X = rng.normal(size=(n, 32)) + y[:, None] * 0.8
+        return X, y
+    Xtr, ytr = data(400)
+    Xva, yva = data(200)
+    Xte, yte = data(400)
+    probe = train_probe(Xtr, ytr, Xva, yva)
+    p = probe.predict_proba(Xte)
+    m = binary_metrics(yte, p, 0.5)
+    assert m["auroc"] > 0.9 and 0 <= p.min() and p.max() <= 1
+    pv = probe.predict_proba(Xva)
+    assert (pv[yva == 0] >= probe.threshold_fpr5).mean() <= 0.06   # ~5% FPR on val reals
+
+
+def test_grouped_metrics_and_layer_table():
+    rows = fake_rows(10)
+    y = np.array([int(r["y"]) for r in rows])
+    p = np.where(y == 1, 0.8, 0.2)
+    m = pd.DataFrame(grouped_metrics("test@0.5", rows, p, 0.5))
+    assert m[(m.group == "overall") & (m.metric == "balanced_accuracy")].value.iloc[0] == 1.0
+    assert m[(m.group == "generator=g1") & (m.metric == "auroc")].value.iloc[0] == 1.0   # g1 vs all reals
+    lrows = [{**r, "y": int(r["y"]), "meta_flag": int(r["generator"] == "g1"), "clf_flag": int(r["y"] == "1"),
+              "final_route": "reject" if r["y"] == "1" else "auto_approve"} for r in rows]
+    t = {r["group"]: r for r in layer_catch_table(lrows)}
+    assert t["generator=g1"]["both_pct"] == 1.0 and t["generator=g2"]["classifier_only_pct"] == 1.0
+    assert t["subclass=real_damaged"]["final_correct_pct"] == 1.0
+
+
+def test_run_records_and_cross_run_index(tmp_path):
+    rows = fake_rows(10)
+    y = np.array([int(r["y"]) for r in rows])
+    p = np.clip(y * 0.7 + 0.15 + np.random.default_rng(0).normal(0, 0.1, len(y)), 0, 1)
+    metrics = pd.DataFrame(grouped_metrics("test@0.5", rows, p, 0.5) + grouped_metrics("logo:g1", rows, p, 0.5))
+    pred = pd.DataFrame([{**r, "y": int(r["y"]), "split": "test", "rel_path": r["image_id"], "p": pv,
+                          "pred": int(pv >= 0.5), "damage_type": ""} for r, pv in zip(rows, p)])
+    for k in range(2):
+        d = tmp_path / f"2026010{k}-000000_probe_test"
+        d.mkdir()
+        write_run(d, {"model": "linear_probe", "backbone": "x", "C": 0.1, "n_test": len(rows)}, pred, metrics,
+                  pd.DataFrame())
+        assert {"config.json", "predictions.csv", "metrics.csv", "results.xlsx", "summary.md"} <= {f.name for f in d.iterdir()}
+        assert json.loads((d / "config.json").read_text())["run_id"] == d.name
+    idx = rebuild_index(tmp_path)
+    assert len(idx) == 2 and idx["test_auroc"].notna().all()
+    assert (tmp_path / "all_runs.xlsx").exists() and "Results across all runs" in (tmp_path / "SUMMARY.md").read_text()
+    sheets = pd.ExcelFile(tmp_path / idx.run_id[0] / "results.xlsx").sheet_names
+    assert sheets[0] == "Summary" and "Predictions" in sheets and "Layer catches" in sheets

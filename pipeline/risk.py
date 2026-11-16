@@ -86,6 +86,9 @@ class RiskConfig:
     max_metadata_penalty: float = 8.0
     approve_below: float = 0.20
     reject_above: float = 0.90                 # set high: falsely accusing an honest customer costs the most
+    # False (default): the classifier can send an image to human review but can't
+    # auto-reject unless metadata also points to fraud. True lets it reject alone.
+    classifier_can_reject: bool = False
 
     @classmethod
     def from_json(cls, path: str | Path) -> "RiskConfig":
@@ -162,6 +165,11 @@ def assess(stages: Iterable[StageResult], classifier_prob: float | None = None,
             reasons.append("Metadata alone exceeds the reject threshold")
     elif score >= cfg.reject_above:
         route = "reject"
+        if not cfg.classifier_can_reject and meta <= 0:
+            # Only the classifier is suspicious. Its errors land on honest customers,
+            # so a person decides instead of an automatic rejection.
+            route = "human_review"
+            reasons.append("Classifier alone exceeds the reject threshold; no corroborating metadata")
     elif score <= cfg.approve_below:
         route = "auto_approve"
     else:

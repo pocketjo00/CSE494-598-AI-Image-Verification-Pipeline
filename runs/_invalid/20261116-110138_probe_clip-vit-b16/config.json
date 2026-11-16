@@ -1,0 +1,36 @@
+{
+  "run_id": "20261116-110138_probe_clip-vit-b16",
+  "created": "2026-11-16T11:01:38",
+  "git_commit": "6c79380",
+  "model": "linear_probe",
+  "backbone": "clip-vit-b16",
+  "norm_version": "norm_v1",
+  "C": 0.03,
+  "val_auroc_by_C": {
+    "0.001": 0.8309511001818695,
+    "0.003": 0.845171922094999,
+    "0.01": 0.8533773918389302,
+    "0.03": 0.8537018537018537,
+    "0.1": 0.8510207740976972,
+    "0.3": 0.8482841944380406,
+    "1.0": 0.8463886540809618,
+    "3.0": 0.8450523835139219
+  },
+  "threshold_fpr5": 0.8006737232208252,
+  "split_seed": "0",
+  "n_train": 5503,
+  "n_val": 1131,
+  "n_test": 1294,
+  "perturbations": [
+    "crop_80",
+    "jpeg_q70",
+    "jpeg_q85",
+    "resize_0.5",
+    "screenshot"
+  ],
+  "logo": true,
+  "risk_config": "default",
+  "shortcut_auroc_raw": 0.9999999999999999,
+  "shortcut_auroc_normalized": 0.785522582624032,
+  "notes": ""
+}

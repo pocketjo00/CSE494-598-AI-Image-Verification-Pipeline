@@ -5,6 +5,13 @@ huggingface_hub>=0.23
 c2pa-python>=0.10     # C2PA / Content Credentials reader (else falls back to c2patool, else raw marker scan)
 numpy>=1.26           # needed by jpegio
 jpegio>=0.2.8         # DCT coefficients for the double-compression check
+# step 3: classifier
+torch>=2.5
+torchvision>=0.20
+open_clip_torch>=2.26
+scikit-learn>=1.5
+pandas>=2.2
+openpyxl>=3.1         # results.xlsx workbooks
 # dev
 pytest>=8
 # system tools (optional): exiftool  ->  brew install exiftool

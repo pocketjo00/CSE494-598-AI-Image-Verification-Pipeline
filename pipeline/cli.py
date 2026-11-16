@@ -4,6 +4,9 @@
   intake          hash, sniff, and decode every image; write manifest.csv and the custody log
   screen          run metadata triage on the manifest; write signals.jsonl, features.csv, audit.md
   verify-custody  check the custody log's hash chain
+
+Step 3 (classifier), see pipeline/classifier/commands.py:
+  normalize, split, embed, train-probe, import-preds, analyze, report
 """
 from __future__ import annotations
 
@@ -293,6 +296,9 @@ def main(argv: list[str] | None = None) -> None:
     v = sub.add_parser("verify-custody", help="check the custody log hash chain")
     v.add_argument("--custody", default="data/custody/custody_log.jsonl")
     v.set_defaults(fn=cmd_verify)
+
+    from .classifier.commands import register
+    register(sub, workers)
 
     a = p.parse_args(argv)
     a.fn(a)

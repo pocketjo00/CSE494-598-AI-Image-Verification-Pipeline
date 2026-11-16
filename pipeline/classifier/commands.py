@@ -1,0 +1,423 @@
+"""Step 3 commands, wired into `python -m pipeline`.
+
+  normalize     write identical, metadata-free re-encodes of every image  -> data/normalized/
+  split         grouped 70/15/15 train/val/test                            -> data/splits.csv
+  embed         frozen-backbone embeddings (+ robustness variants)         -> data/embeddings/
+  train-probe   train + calibrate + evaluate a linear probe                -> runs/<run_id>/
+  import-preds  evaluate an outside model's predictions (CO-SPY etc.)      -> runs/<run_id>/
+  analyze       one or more images, no labels: intake + metadata + classifier + route
+  report        rebuild runs/runs_index.csv, runs/all_runs.xlsx, runs/SUMMARY.md
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from ..risk import RiskConfig, assess
+from ..signals import StageResult
+
+DATA = Path("data")
+
+
+def _read_csv(path: Path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def _norm_index(path: Path) -> dict[str, dict]:
+    if not path.exists():
+        raise SystemExit(f"{path} not found. Run `python -m pipeline normalize` first.")
+    return {r["image_id"]: r for r in _read_csv(path)}
+
+
+# ------------------------------------------------------------- normalize
+
+def cmd_normalize(a: argparse.Namespace) -> None:
+    from .preprocess import NORM_VERSION, normalize_dataset
+    rows = [r for r in _read_csv(Path(a.manifest)) if r.get("decode_ok") in ("True", "true", "1", True)]
+    print(f"Normalizing {len(rows)} images ({NORM_VERSION}) -> {a.out}/{NORM_VERSION}/")
+    out = normalize_dataset(rows, Path(a.root), Path(a.out), a.workers)
+    idx = Path(a.out) / "index.csv"
+    with open(idx, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    bad = [r for r in out if r["norm_error"]]
+    print(f"Wrote {idx}" + (f"  ({len(bad)} failed, e.g. {bad[0]['image_id']}: {bad[0]['norm_error']})" if bad else ""))
+
+
+# ----------------------------------------------------------------- split
+
+def cmd_split(a: argparse.Namespace) -> None:
+    from .splits import make_splits, split_table, write_splits
+    rows = _read_csv(Path(a.manifest))
+    split = make_splits(rows, val=a.val, test=a.test, seed=a.seed)
+    write_splits(Path(a.out), rows, split, a.seed)
+    print(split_table(rows, split))
+    print(f"Wrote {a.out}  (no source group spans two splits)")
+
+
+# ----------------------------------------------------------------- embed
+
+def cmd_embed(a: argparse.Namespace) -> None:
+    from .embed import Embedder, cache_path, clean_items, embed_items, perturbed_items
+    from .preprocess import PERTURBATIONS
+    from .splits import read_splits
+    rows = _read_csv(Path(a.manifest))
+    norm = _norm_index(Path(a.normalized) / "index.csv")
+    rows = [r for r in rows if r["image_id"] in norm and not norm[r["image_id"]]["norm_error"]]
+    emb = Embedder(a.backbone)
+    root = Path(a.embeddings)
+    embed_items(emb, clean_items(rows, {k: v["norm_path"] for k, v in norm.items()}),
+                cache_path(root, a.backbone, None), a.batch_size)
+    if a.robustness:
+        split = read_splits(Path(a.splits))
+        test = [r for r in rows if split.get(r["image_id"]) == "test"]
+        for pert in (a.perturbations or list(PERTURBATIONS)):
+            embed_items(emb, perturbed_items(test, Path(a.root), pert), cache_path(root, a.backbone, pert), a.batch_size)
+    print("Embeddings up to date.")
+
+
+# ------------------------------------------------- shared evaluation logic
+
+def _load_signals(path: Path) -> dict[str, list[StageResult]]:
+    if not path.exists():
+        return {}
+    out = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            r = json.loads(line)
+            out[r["image_id"]] = [StageResult.from_dict(s) for s in r["stages"]]
+    return out
+
+
+def evaluate_predictions(rows: list[dict], split: dict[str, str], p: dict[str, float],
+                         robust_p: dict[str, dict[str, float]], thr5: float | None,
+                         signals: dict[str, list[StageResult]], risk_cfg: RiskConfig):
+    """Builds the predictions table, test metrics, robustness metrics and the layer-catch table."""
+    import pandas as pd
+    from .evaluate import grouped_metrics, layer_catch_table, _safe_auc
+
+    rows = [r for r in rows if r["image_id"] in p]
+    test = [r for r in rows if split.get(r["image_id"]) == "test"]
+    val = [r for r in rows if split.get(r["image_id"]) == "val"]
+    pt = np.array([p[r["image_id"]] for r in test])
+    metrics: list[dict] = []
+    metrics += grouped_metrics("test@0.5", test, pt, 0.5)
+    if thr5 is not None:
+        metrics += grouped_metrics("test@fpr5", test, pt, thr5)
+    if val:
+        metrics += grouped_metrics("val@0.5", val, np.array([p[r["image_id"]] for r in val]), 0.5, group_keys=())
+    for pert, pp in sorted(robust_p.items()):
+        sub = [r for r in test if r["image_id"] in pp]
+        if sub:
+            metrics += grouped_metrics(f"robust:{pert}", sub, np.array([pp[r["image_id"]] for r in sub]), 0.5,
+                                       group_keys=("subclass", "generator"))
+
+    pred_rows, layer_rows = [], []
+    for r in rows:
+        i = r["image_id"]
+        pr = float(p[i])
+        d: dict[str, Any] = {
+            "image_id": i, "rel_path": r["rel_path"], "split": split.get(i, ""), "y": int(r["y"]),
+            "label": r["label"], "subclass": r["subclass"], "generator": r["generator"], "category": r["category"],
+            "scenario": r["scenario"], "damage_type": r["damage_type"],
+            "review_text": (r.get("review_text") or "")[:200],
+            "p": pr, "pred": int(pr >= 0.5), "pred_fpr5": int(pr >= thr5) if thr5 is not None else None,
+        }
+        d["correct"] = int(d["pred"] == d["y"])
+        for pert, pp in robust_p.items():
+            if i in pp:
+                d[f"p_{pert}"] = float(pp[i])
+        if d["split"] == "test" and i in signals:
+            stages = signals[i]
+            meta = assess(stages, config=risk_cfg)
+            final = assess(stages, classifier_prob=pr, config=risk_cfg)
+            d.update(meta_logit=meta.metadata_logit, meta_route=meta.route,
+                     meta_flag=int(meta.metadata_logit > 0 or bool(meta.overrides)), clf_flag=d["pred"],
+                     final_score=final.score, final_route=final.route,
+                     final_top_reason=final.contributions[0]["code"] if final.contributions else "")
+            layer_rows.append(d)
+        pred_rows.append(d)
+
+    if layer_rows:
+        y = np.array([d["y"] for d in layer_rows])
+        flagged = np.array([float(d["final_route"] != "auto_approve") for d in layer_rows])
+        metrics += grouped_metrics("pipeline", layer_rows, flagged, 0.5, group_keys=("subclass", "generator"))
+        auc = _safe_auc(y, np.array([d["final_score"] for d in layer_rows]))
+        if auc is not None:
+            metrics.append({"eval_set": "pipeline", "group": "overall", "metric": "score_auroc", "value": auc,
+                            "n": len(layer_rows), "threshold": None})
+    layer = pd.DataFrame(layer_catch_table(layer_rows)) if layer_rows else pd.DataFrame()
+    return pd.DataFrame(pred_rows), metrics, layer
+
+
+# ----------------------------------------------------------- train-probe
+
+def cmd_train_probe(a: argparse.Namespace) -> None:
+    import joblib
+    import pandas as pd
+    from .embed import cache_path, load_cache
+    from .evaluate import grouped_metrics
+    from .preprocess import NORM_VERSION, PERTURBATIONS, shortcut_check
+    from .probe import train_probe
+    from .runs import new_run_dir, rebuild_index, write_run
+    from .splits import read_splits
+
+    manifest = _read_csv(Path(a.manifest))
+    split = read_splits(Path(a.splits))
+    norm = _norm_index(Path(a.normalized) / "index.csv")
+    emb = load_cache(cache_path(Path(a.embeddings), a.backbone, None))
+    rows = [r for r in manifest if r["image_id"] in emb and r["image_id"] in split]
+    missing = len([r for r in manifest if r["image_id"] in norm and r["image_id"] not in emb])
+    if not rows:
+        raise SystemExit(f"No embeddings for {a.backbone}. Run `python -m pipeline embed --backbone {a.backbone}` first.")
+    if missing:
+        print(f"WARNING: {missing} normalized images have no embedding yet; they're left out of this run.")
+
+    def XY(sel):
+        return np.stack([emb[r["image_id"]] for r in sel]), np.array([int(r["y"]) for r in sel])
+
+    tr = [r for r in rows if split[r["image_id"]] == "train"]
+    va = [r for r in rows if split[r["image_id"]] == "val"]
+    te = [r for r in rows if split[r["image_id"]] == "test"]
+    Xtr, ytr = XY(tr)
+    Xva, yva = XY(va)
+    print(f"Training linear probe on {a.backbone}: {len(tr)} train / {len(va)} val / {len(te)} test")
+    probe = train_probe(Xtr, ytr, Xva, yva, C=a.C)
+    print(f"  C={probe.C}  val AUROC by C: {({k: round(v, 4) for k, v in probe.val_auroc_by_C.items()})}")
+
+    Xall, _ = XY(rows)
+    p = dict(zip([r["image_id"] for r in rows], probe.predict_proba(Xall).tolist()))
+
+    robust_p = {}
+    for pert in PERTURBATIONS:
+        c = load_cache(cache_path(Path(a.embeddings), a.backbone, pert))
+        ids = [r["image_id"] for r in te if r["image_id"] in c]
+        if ids:
+            robust_p[pert] = dict(zip(ids, probe.predict_proba(np.stack([c[i] for i in ids])).tolist()))
+
+    risk_cfg = RiskConfig.from_json(a.risk_config) if a.risk_config else RiskConfig()
+    signals = _load_signals(Path(a.signals))
+    if not signals:
+        print(f"WARNING: {a.signals} not found; skipping the full-pipeline / layer analysis. Run `python -m pipeline screen`.")
+    pred, metrics, layer = evaluate_predictions(rows, split, p, robust_p, probe.threshold_fpr5, signals, risk_cfg)
+
+    # Leave one generator out: retrain without G's fakes, test on test reals + G's test fakes
+    gens = sorted({r["generator"] for r in rows if r["generator"]})
+    logo_p: dict[str, float] = {}
+    if not a.no_logo:
+        for g in gens:
+            keep = lambda sel: [r for r in sel if r["generator"] != g]   # noqa: E731
+            pr = train_probe(*XY(keep(tr)), *XY(keep(va)), C=probe.C)
+            sub = [r for r in te if r["y"] == "0" or r["generator"] == g]
+            ps = pr.predict_proba(XY(sub)[0])
+            metrics += grouped_metrics(f"logo:{g}", sub, ps, 0.5, group_keys=("subclass", "generator"))
+            logo_p.update({r["image_id"]: float(v) for r, v in zip(sub, ps) if r["generator"] == g})
+            print(f"  held out {g}: TPR {np.mean(ps[[r['generator'] == g for r in sub]] >= 0.5):.1%}")
+        pred["p_logo_heldout"] = pred.image_id.map(logo_p)
+
+    sc = shortcut_check(manifest, list(norm.values()), split) if not a.no_shortcut_check else {}
+
+    run_dir = new_run_dir(Path(a.runs), f"probe_{a.backbone}" + (f"_{a.tag}" if a.tag else ""))
+    joblib.dump({"probe": probe, "backbone": a.backbone, "norm_version": NORM_VERSION}, run_dir / "probe.joblib")
+    config = {
+        "model": "linear_probe", "backbone": a.backbone, "norm_version": NORM_VERSION, "C": probe.C,
+        "val_auroc_by_C": probe.val_auroc_by_C, "threshold_fpr5": probe.threshold_fpr5,
+        "split_seed": _split_seed(Path(a.splits)), "n_train": len(tr), "n_val": len(va), "n_test": len(te),
+        "perturbations": sorted(robust_p), "logo": not a.no_logo, "risk_config": a.risk_config or "default",
+        "shortcut_auroc_raw": sc.get("raw"), "shortcut_auroc_normalized": sc.get("normalized"), "notes": a.notes or "",
+    }
+    write_run(run_dir, config, pred, pd.DataFrame(metrics), layer)
+    rebuild_index(Path(a.runs))
+    print((run_dir / "summary.md").read_text())
+    print(f"Run saved to {run_dir}/ (results.xlsx, summary.md, predictions.csv, metrics.csv)")
+    print(f"Cross-run summary: {a.runs}/SUMMARY.md and {a.runs}/all_runs.xlsx")
+
+
+def _split_seed(path: Path) -> Any:
+    with open(path, newline="", encoding="utf-8") as fh:
+        first = next(csv.DictReader(fh), {})
+    return first.get("seed")
+
+
+# ---------------------------------------------------------- import-preds
+
+def cmd_import_preds(a: argparse.Namespace) -> None:
+    """Evaluate predictions from an outside detector (e.g. CO-SPY run in Colab).
+    The CSV needs `image_id` and a probability column. Optional `<col>_<perturbation>`
+    columns are scored as robustness sets."""
+    import pandas as pd
+    from .preprocess import PERTURBATIONS
+    from .runs import new_run_dir, rebuild_index, write_run
+    from .splits import read_splits
+
+    manifest = _read_csv(Path(a.manifest))
+    split = read_splits(Path(a.splits))
+    df = pd.read_csv(a.preds)
+    p = dict(zip(df.image_id, df[a.prob_col].astype(float)))
+    robust_p = {pert: dict(zip(df.image_id, df[f"{a.prob_col}_{pert}"].astype(float)))
+                for pert in PERTURBATIONS if f"{a.prob_col}_{pert}" in df}
+    val_reals = [p[r["image_id"]] for r in manifest if split.get(r["image_id"]) == "val" and r["y"] == "0" and r["image_id"] in p]
+    thr5 = float(np.quantile(val_reals, 0.95)) if val_reals else None
+    pred, metrics, layer = evaluate_predictions(manifest, split, p, robust_p, thr5, _load_signals(Path(a.signals)),
+                                                RiskConfig())
+    run_dir = new_run_dir(Path(a.runs), f"external_{a.name}")
+    n = {s: int((pred.split == s).sum()) for s in ("train", "val", "test")}
+    write_run(run_dir, {"model": a.name, "backbone": "external", "norm_version": a.norm_version,
+                        "threshold_fpr5": thr5, "split_seed": _split_seed(Path(a.splits)),
+                        "n_train": n["train"], "n_val": n["val"], "n_test": n["test"],
+                        "source_file": str(a.preds), "notes": a.notes or ""}, pred, pd.DataFrame(metrics), layer)
+    rebuild_index(Path(a.runs))
+    print((run_dir / "summary.md").read_text())
+
+
+# --------------------------------------------------------------- analyze
+
+def _latest_probe(runs: Path) -> Path:
+    cands = sorted(runs.glob("*/probe.joblib"))
+    if not cands:
+        raise SystemExit("No trained probe found. Run `python -m pipeline train-probe` first, or pass --run.")
+    return cands[-1].parent
+
+
+def cmd_analyze(a: argparse.Namespace) -> None:
+    """Score images with no labels and no review data: intake -> metadata -> classifier -> route."""
+    import joblib
+    from PIL import Image
+    from ..intake import CustodyLog, intake_file
+    from ..metadata import ClaimContext, screen_metadata
+    from .embed import Embedder
+    from .preprocess import normalize
+
+    run = Path(a.run) if a.run else _latest_probe(Path(a.runs))
+    bundle = joblib.load(run / "probe.joblib")
+    probe, emb = bundle["probe"], Embedder(bundle["backbone"])
+    cfg = RiskConfig.from_json(a.risk_config) if a.risk_config else RiskConfig()
+    ctx = ClaimContext(claim_date=_date(a.claim_date), order_date=_date(a.order_date))
+    log = CustodyLog(a.custody) if a.custody else None
+    results = []
+    for path in a.images:
+        rec, intake_res = intake_file(path)
+        if log:
+            log.append("intake", rec.sha256, source="analyze", path=str(path))
+        stages = [intake_res] + screen_metadata(path, expected_sha256=rec.sha256, ctx=ctx)
+        prob = None
+        if rec.decode_ok:
+            with Image.open(path) as im:
+                im.load()
+                prob = float(probe.predict_proba(emb([normalize(im)]))[0])
+            stages.append(StageResult(stage="classifier", ran=True,
+                                      features={"p_ai": prob, "model_run": run.name, "backbone": bundle["backbone"]}))
+        risk = assess(stages, classifier_prob=prob, config=cfg)
+        if log:
+            log.append("analyze", rec.sha256, route=risk.route, score=risk.score, classifier_prob=prob, model_run=run.name)
+        results.append({"path": str(path), "sha256": rec.sha256, "classifier_prob": prob, **risk.to_dict(),
+                        "stages": [s.to_dict() for s in stages]})
+
+    if a.json:
+        print(json.dumps(results, indent=2, default=str))
+        return
+    for r in results:
+        print(f"\n{r['path']}\n  route: {r['route'].upper()}   risk {r['score']:.3f}   "
+              f"classifier p(AI) = {'n/a' if r['classifier_prob'] is None else f'{r['classifier_prob']:.3f}'}   "
+              f"(model {run.name})")
+        for c in r["contributions"]:
+            if c["weight"]:
+                print(f"    {c['weight']:+.2f}  {c['code']}: {c['message']}")
+        for reason in r["reasons"]:
+            print(f"    forced: {reason}")
+
+
+def _date(s: str | None):
+    from datetime import date
+    return date.fromisoformat(s) if s else None
+
+
+# ---------------------------------------------------------------- report
+
+def cmd_report(a: argparse.Namespace) -> None:
+    from .runs import rebuild_index
+    idx = rebuild_index(Path(a.runs))
+    print(f"{len(idx)} run(s) indexed -> {a.runs}/runs_index.csv, all_runs.xlsx, SUMMARY.md")
+    print((Path(a.runs) / "SUMMARY.md").read_text() if len(idx) else "")
+
+
+# -------------------------------------------------------------- register
+
+def register(sub: argparse._SubParsersAction, workers: int) -> None:
+    def common(p, splits=True):
+        p.add_argument("--manifest", default=str(DATA / "manifest.csv"))
+        p.add_argument("--root", default=str(DATA / "raw/FraudBench"))
+        p.add_argument("--normalized", default=str(DATA / "normalized"))
+        p.add_argument("--embeddings", default=str(DATA / "embeddings"))
+        if splits:
+            p.add_argument("--splits", default=str(DATA / "splits.csv"))
+
+    n = sub.add_parser("normalize", help="identical metadata-free re-encode of every image (removes shortcuts)")
+    n.add_argument("--manifest", default=str(DATA / "manifest.csv"))
+    n.add_argument("--root", default=str(DATA / "raw/FraudBench"))
+    n.add_argument("--out", default=str(DATA / "normalized"))
+    n.add_argument("--workers", type=int, default=workers)
+    n.set_defaults(fn=cmd_normalize)
+
+    s = sub.add_parser("split", help="grouped train/val/test split")
+    s.add_argument("--manifest", default=str(DATA / "manifest.csv"))
+    s.add_argument("--out", default=str(DATA / "splits.csv"))
+    s.add_argument("--val", type=float, default=0.15)
+    s.add_argument("--test", type=float, default=0.15)
+    s.add_argument("--seed", type=int, default=0)
+    s.set_defaults(fn=cmd_split)
+
+    e = sub.add_parser("embed", help="compute frozen-backbone embeddings")
+    common(e)
+    e.add_argument("--backbone", default="clip-vit-l14", choices=["clip-vit-l14", "clip-vit-b16", "dinov2-vitb14"])
+    e.add_argument("--robustness", action="store_true", help="also embed perturbed versions of the test split")
+    e.add_argument("--perturbations", nargs="*")
+    e.add_argument("--batch-size", type=int, default=16)
+    e.set_defaults(fn=cmd_embed)
+
+    t = sub.add_parser("train-probe", help="train, calibrate and evaluate a linear probe; writes runs/<run_id>/")
+    common(t)
+    t.add_argument("--backbone", default="clip-vit-l14")
+    t.add_argument("--C", type=float, default=None, help="fix the regularization (default: pick on val)")
+    t.add_argument("--signals", default=str(DATA / "screen/signals.jsonl"))
+    t.add_argument("--risk-config", default=None)
+    t.add_argument("--runs", default="runs")
+    t.add_argument("--tag", default="")
+    t.add_argument("--notes", default="")
+    t.add_argument("--no-logo", action="store_true", help="skip leave-one-generator-out")
+    t.add_argument("--no-shortcut-check", action="store_true")
+    t.set_defaults(fn=cmd_train_probe)
+
+    i = sub.add_parser("import-preds", help="evaluate an external detector's predictions CSV")
+    i.add_argument("--name", required=True)
+    i.add_argument("--preds", required=True)
+    i.add_argument("--prob-col", default="prob")
+    i.add_argument("--norm-version", default="norm_v2")
+    i.add_argument("--manifest", default=str(DATA / "manifest.csv"))
+    i.add_argument("--splits", default=str(DATA / "splits.csv"))
+    i.add_argument("--signals", default=str(DATA / "screen/signals.jsonl"))
+    i.add_argument("--runs", default="runs")
+    i.add_argument("--notes", default="")
+    i.set_defaults(fn=cmd_import_preds)
+
+    an = sub.add_parser("analyze", help="score single images with no labels: metadata + classifier + route")
+    an.add_argument("images", nargs="+")
+    an.add_argument("--run", default=None, help="run folder with probe.joblib (default: latest)")
+    an.add_argument("--runs", default="runs")
+    an.add_argument("--claim-date", default=None, help="YYYY-MM-DD, enables the capture-after-claim check")
+    an.add_argument("--order-date", default=None, help="YYYY-MM-DD, enables the capture-before-order check")
+    an.add_argument("--risk-config", default=None)
+    an.add_argument("--custody", default=None, help="append intake/analyze events to this custody log")
+    an.add_argument("--json", action="store_true")
+    an.set_defaults(fn=cmd_analyze)
+
+    r = sub.add_parser("report", help="rebuild the cross-run index, workbook and summary")
+    r.add_argument("--runs", default="runs")
+    r.set_defaults(fn=cmd_report)

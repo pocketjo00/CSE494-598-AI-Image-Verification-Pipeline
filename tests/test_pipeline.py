@@ -221,7 +221,8 @@ def test_risk_routing(tmp_path):
     a = assess(stages)
     assert a.route == "pending_classifier"           # metadata alone never approves
     assert assess(stages, classifier_prob=0.02).route == "auto_approve"
-    assert assess(stages, classifier_prob=0.99).route == "reject"
+    assert assess(stages, classifier_prob=0.99).route == "human_review"     # classifier alone can't auto-reject
+    assert assess(stages, classifier_prob=0.99, config=RiskConfig(classifier_can_reject=True)).route == "reject"
     assert assess(stages, classifier_prob=0.6).route == "human_review"
 
 
