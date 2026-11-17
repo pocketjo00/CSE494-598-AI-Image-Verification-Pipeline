@@ -7,6 +7,7 @@
   export-images package normalized images for an outside detector            -> data/export/*.zip
   import-preds  evaluate an outside model's predictions (CO-SPY etc.)      -> runs/<run_id>/
   fit-fusion    fit fusion weights + thresholds on val for an existing run -> runs/<run_id>/
+  claim-check   Stage 4: train/evaluate photo-claim consistency (CLIP)    -> runs/claims/<run_id>/
   analyze       one or more images, no labels: intake + metadata + classifier + route
   report        rebuild runs/runs_index.csv, runs/all_runs.xlsx, runs/SUMMARY.md
 """
@@ -407,6 +408,105 @@ def cmd_fit_fusion(a: argparse.Namespace) -> None:
     print(f"Run saved to {run_dir}/ (risk_config.json, fusion_comparison.csv, results.xlsx, summary.md)")
 
 
+# ----------------------------------------------------------- claim-check
+
+def cmd_claim_check(a: argparse.Namespace) -> None:
+    """Stage 4: fit the photo/claim consistency model on train pairs, set its threshold on
+    val honest claims, and evaluate every pair type on test."""
+    import joblib
+    import pandas as pd
+    from datetime import datetime
+    from sklearn.metrics import roc_auc_score
+    from ..claims import (DAMAGE_PROMPTS, FEATURES, INTACT_PROMPTS, ClaimModel, build_pairs, encode_texts,
+                          make_featurizer, text_key)
+    from .embed import Embedder, cache_path, load_cache
+    from .runs import git_commit
+    from .splits import read_splits
+
+    rows = _read_csv(Path(a.manifest))
+    split = read_splits(Path(a.splits))
+    pairs = pd.DataFrame(build_pairs(rows, split, seed=a.seed))
+    img = load_cache(cache_path(Path(a.embeddings), a.backbone, None))
+    pairs = pairs[pairs.image_id.isin(img)].reset_index(drop=True)
+    if pairs.empty:
+        raise SystemExit(f"No image embeddings for {a.backbone}. Run `python -m pipeline embed --backbone {a.backbone}`.")
+    emb = Embedder(a.backbone)
+    texts = encode_texts(emb, list(pairs.claim.unique()) + list(INTACT_PROMPTS) + list(DAMAGE_PROMPTS),
+                         Path(a.embeddings) / a.backbone / "claim_texts.npz")
+    tr = pairs[pairs.split == "train"]
+    feat = make_featurizer(texts, list(zip(tr.claim, tr.claim_category)))
+    rng = np.random.default_rng(a.seed)
+    X = np.stack([feat.features(img[i], texts[text_key(c)], cat, rng)
+                  for i, c, cat in zip(pairs.image_id, pairs.claim, pairs.claim_category)])
+    for k, name in enumerate(FEATURES):
+        pairs[name] = X[:, k]
+    trm = (pairs.split == "train").values
+    m = ClaimModel(feat, backbone=a.backbone).fit(X[trm], pairs.label.values[trm], pairs.pair_type.values[trm])
+    pairs["p_inconsistent"] = m.predict_proba(X)
+    val_honest = pairs[(pairs.split == "val") & (pairs.pair_type == "honest")].p_inconsistent.values
+    m.set_threshold(val_honest, a.max_false_flag)
+    pairs["flagged"] = (pairs.p_inconsistent >= m.threshold).astype(int)
+
+    metrics = []
+    for s in ("val", "test"):
+        d = pairs[pairs.split == s]
+        for kind, g in d.groupby("pair_type"):
+            metrics.append({"split": s, "group": f"pair_type={kind}", "metric": "flag_rate", "value": g.flagged.mean(), "n": len(g)})
+        honest = d[d.pair_type == "honest"]
+        for kind in ("no_damage_shown", "wrong_item", "consistent_fake"):
+            g = d[d.pair_type == kind]
+            if len(g) and len(honest):
+                yy = np.r_[np.zeros(len(honest)), np.ones(len(g))]
+                metrics.append({"split": s, "group": f"{kind} vs honest", "metric": "auroc",
+                                "value": roc_auc_score(yy, np.r_[honest.p_inconsistent, g.p_inconsistent]), "n": len(yy)})
+                for name in FEATURES:   # zero-shot: each raw feature alone (lower = less consistent)
+                    metrics.append({"split": s, "group": f"{kind} vs honest", "metric": f"auroc_zero_shot_{name}",
+                                    "value": roc_auc_score(yy, -np.r_[honest[name], g[name]]), "n": len(yy)})
+        fakes = d[d.pair_type == "consistent_fake"]
+        for gen, g in fakes.groupby("generator"):
+            metrics.append({"split": s, "group": f"consistent_fake generator={gen}", "metric": "flag_rate",
+                            "value": g.flagged.mean(), "n": len(g)})
+    metrics = pd.DataFrame(metrics)
+
+    run_dir = Path(a.runs) / "claims" / f"{datetime.now():%Y%m%d-%H%M%S}_claims_{a.backbone}"
+    run_dir.mkdir(parents=True)
+    coefs = dict(zip(FEATURES, m.model[-1].coef_[0].round(4).tolist()))
+    cfg = {"run_id": run_dir.name, "created": datetime.now().isoformat(timespec="seconds"), "git_commit": git_commit(),
+           "stage": "claim_consistency", "backbone": a.backbone, "threshold": m.threshold,
+           "max_false_flag_on_val_honest": a.max_false_flag, "features": list(FEATURES), "coef": coefs,
+           "n_pairs": {f"{sp}:{k}": int(n) for (sp, k), n in pairs.groupby(["split", "pair_type"]).size().items()},
+           "notes": a.notes}
+    (run_dir / "config.json").write_text(json.dumps(cfg, indent=2, default=float))
+    joblib.dump(m, run_dir / "claim_model.joblib")
+    pairs.drop(columns=["claim"]).assign(claim=pairs.claim.str.slice(0, 300)).to_csv(run_dir / "pairs.csv", index=False)
+    metrics.to_csv(run_dir / "metrics.csv", index=False)
+
+    t = metrics[metrics.split == "test"]
+    get = lambda g, k: t[(t.group == g) & (t.metric == k)].value
+    pct = lambda x: f"{100 * float(x.iloc[0]):.1f}%" if len(x) else "–"
+    num = lambda x: f"{float(x.iloc[0]):.3f}" if len(x) else "–"
+    L = [f"# Claim consistency run {run_dir.name}", "",
+         f"- **Model:** logistic regression on CLIP `{a.backbone}` similarity features {list(FEATURES)}, coef {coefs}",
+         f"- **Threshold:** p(inconsistent) ≥ {m.threshold:.3f}, set to flag ≤ {a.max_false_flag:.0%} of val honest claims",
+         f"- **Commit:** {cfg['git_commit']}", "",
+         "## Test: how often each pair type is flagged", "",
+         "| pair type | should be | n | flagged | AUROC vs honest | zero-shot AUROC (s_claim_rel) |", "|---|---|---|---|---|---|"]
+    for kind, should in (("honest", "passed"), ("consistent_fake", "passed (made to match)"),
+                         ("no_damage_shown", "flagged"), ("wrong_item", "flagged")):
+        fr = t[(t.group == f"pair_type={kind}") & (t.metric == "flag_rate")]
+        L.append(f"| {kind} | {should} | {int(fr.n.iloc[0]) if len(fr) else 0} | {pct(fr.value)} | "
+                 f"{num(get(f'{kind} vs honest', 'auroc')) if kind != 'honest' else '–'} | "
+                 f"{num(get(f'{kind} vs honest', 'auroc_zero_shot_s_claim_rel')) if kind != 'honest' else '–'} |")
+    (run_dir / "summary.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+    print(f"\nRun saved to {run_dir}/ (claim_model.joblib, pairs.csv, metrics.csv, summary.md)")
+
+
+def _latest_claim_model(runs: Path) -> Path | None:
+    c = sorted((runs / "claims").glob("*/claim_model.joblib"))
+    return c[-1] if c else None
+
+
 # --------------------------------------------------------------- analyze
 
 def _latest_probe(runs: Path) -> Path:
@@ -444,6 +544,22 @@ def cmd_analyze(a: argparse.Namespace) -> None:
                 prob = float(probe.predict_proba(emb([normalize(im)]))[0])
             stages.append(StageResult(stage="classifier", ran=True,
                                       features={"p_ai": prob, "model_run": run.name, "backbone": bundle["backbone"]}))
+            if a.claim:
+                cm_path = _latest_claim_model(Path(a.runs))
+                if cm_path is None:
+                    print("  note: no claim model found (run `python -m pipeline claim-check`); skipping Stage 4")
+                else:
+                    cm = joblib.load(cm_path)
+                    cemb = emb if cm.backbone == bundle["backbone"] else Embedder(cm.backbone)
+                    with Image.open(path) as im:
+                        im.load()
+                        ivec = cemb([normalize(im)])[0]
+                    p_inc, flagged = cm.score(ivec, cemb.encode_text([a.claim])[0])
+                    cr = StageResult(stage="claim", ran=True, features={"p_inconsistent": p_inc, "model_run": cm_path.parent.name})
+                    if flagged:
+                        cr.add("claim.inconsistent", f"Photo doesn't appear to match the claim (p={p_inc:.2f})",
+                               route_override="no_auto_approve", p_inconsistent=p_inc)
+                    stages.append(cr)
         risk = assess(stages, classifier_prob=prob, config=cfg)
         if log:
             log.append("analyze", rec.sha256, route=risk.route, score=risk.score, classifier_prob=prob, model_run=run.name)
@@ -552,6 +668,17 @@ def register(sub: argparse._SubParsersAction, workers: int) -> None:
     ff.add_argument("--notes", default="")
     ff.set_defaults(fn=cmd_fit_fusion)
 
+    cc = sub.add_parser("claim-check", help="Stage 4: photo/claim consistency (train on train, threshold on val, test)")
+    cc.add_argument("--backbone", default="clip-vit-l14", choices=["clip-vit-l14", "clip-vit-b16"])
+    cc.add_argument("--manifest", default=str(DATA / "manifest.csv"))
+    cc.add_argument("--splits", default=str(DATA / "splits.csv"))
+    cc.add_argument("--embeddings", default=str(DATA / "embeddings"))
+    cc.add_argument("--max-false-flag", type=float, default=0.05, help="share of val honest claims allowed to be flagged")
+    cc.add_argument("--seed", type=int, default=0)
+    cc.add_argument("--runs", default="runs")
+    cc.add_argument("--notes", default="")
+    cc.set_defaults(fn=cmd_claim_check)
+
     i = sub.add_parser("import-preds", help="evaluate an external detector's predictions CSV")
     i.add_argument("--name", required=True)
     i.add_argument("--preds", required=True)
@@ -569,6 +696,7 @@ def register(sub: argparse._SubParsersAction, workers: int) -> None:
     an.add_argument("images", nargs="+")
     an.add_argument("--run", default=None, help="run folder with probe.joblib (default: latest)")
     an.add_argument("--runs", default="runs")
+    an.add_argument("--claim", default=None, help="the customer's claim text; enables Stage 4 claim consistency")
     an.add_argument("--claim-date", default=None, help="YYYY-MM-DD, enables the capture-after-claim check")
     an.add_argument("--order-date", default=None, help="YYYY-MM-DD, enables the capture-before-order check")
     an.add_argument("--risk-config", default=None)

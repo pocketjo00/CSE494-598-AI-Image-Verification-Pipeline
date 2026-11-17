@@ -1,0 +1,34 @@
+{
+  "run_id": "20261117-101232_claims_clip-vit-l14",
+  "created": "2026-11-17T10:12:32",
+  "git_commit": "0b550ca",
+  "stage": "claim_consistency",
+  "backbone": "clip-vit-l14",
+  "threshold": 0.7486047744750977,
+  "max_false_flag_on_val_honest": 0.05,
+  "features": [
+    "s_claim",
+    "s_claim_rel",
+    "s_damage_gap"
+  ],
+  "coef": {
+    "s_claim": -0.9779000282287598,
+    "s_claim_rel": -0.6057000160217285,
+    "s_damage_gap": -0.6310999989509583
+  },
+  "n_pairs": {
+    "test:consistent_fake": 972,
+    "test:honest": 130,
+    "test:no_damage_shown": 162,
+    "test:wrong_item": 202,
+    "train:consistent_fake": 4098,
+    "train:honest": 563,
+    "train:no_damage_shown": 683,
+    "train:wrong_item": 888,
+    "val:consistent_fake": 858,
+    "val:honest": 97,
+    "val:no_damage_shown": 143,
+    "val:wrong_item": 180
+  },
+  "notes": "Stage 4 v1: CLIP L/14 similarity + LR"
+}

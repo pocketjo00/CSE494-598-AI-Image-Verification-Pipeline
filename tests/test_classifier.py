@@ -216,3 +216,51 @@ def test_fusion_fit_respects_locks_signs_and_targets():
     s = route_summary(sub, routes(S, p, tuned))
     assert s["fakes_auto_approved"] <= 0.02 and s["reals_rejected"] == 0.0
     assert tuned.reject_above >= 0.90 and tuned.approve_below < tuned.reject_above
+
+
+def test_claim_pairs_are_fair_and_stay_in_their_split():
+    from pipeline.claims import PAIR_LABEL, build_pairs
+    rows, split = [], {}
+    for k, cat in enumerate(["Books", "Books", "Toys", "Toys"]):
+        src = {"image_id": f"{cat}/Positive/Review_{k}/Image_{k}", "subclass": "real_undamaged", "category": cat,
+               "review_text": "Love it, five stars!", "review_title": "Great", "rating": "5"}
+        rows.append(src)
+        for gen in ("g1", "g2"):     # fakes from one source share the edit prompt
+            rows.append({"image_id": f"{cat}/DeepFake/{gen}/Review_{k}/Image_{k}", "subclass": "fake_damaged",
+                         "category": cat, "generator": gen, "source_image": src["image_id"] + ".jpg",
+                         "review_text": f"Arrived cracked ({k})", "review_title": "", "rating": ""})
+        rows.append({"image_id": f"{cat}/Negative/Review_{k}/Image_{k}", "subclass": "real_damaged", "category": cat,
+                     "review_text": f"Box was crushed {k}", "review_title": "Bad", "rating": "1"})
+        for r in rows[-4:]:
+            split[r["image_id"]] = "train" if k % 2 == 0 else "test"
+    pairs = build_pairs(rows, split)
+    kinds = {p["pair_type"] for p in pairs}
+    assert kinds == set(PAIR_LABEL)
+    assert all(p["label"] == PAIR_LABEL[p["pair_type"]] for p in pairs)
+    assert all(split[p["image_id"]] == p["split"] for p in pairs)                 # image and claim in one split
+    nd = [p for p in pairs if p["pair_type"] == "no_damage_shown"]
+    assert len(nd) == 4 and all(p["image_subclass"] == "real_undamaged" for p in nd)  # once per source + claim
+    assert all(p["category"] != p["claim_category"] for p in pairs if p["pair_type"] == "wrong_item")
+    assert not any("five stars" in p["claim"] for p in pairs)                     # positive reviews are not claims
+
+
+def test_claim_model_flags_mismatch_and_blocks_auto_approve():
+    from pipeline.claims import ClaimFeaturizer, ClaimModel
+    from pipeline.risk import RiskConfig, assess
+    rng = np.random.default_rng(0)
+    d = 16
+    intact, damage = np.eye(d)[:1], np.eye(d)[1:2]
+    feat = ClaimFeaturizer(intact=intact, damage=damage, distractors={"*": rng.normal(size=(20, d))})
+    claim = np.eye(d)[1] + np.eye(d)[2]
+    match = [np.eye(d)[1] + np.eye(d)[2] + rng.normal(0, .2, d) for _ in range(50)]     # damaged, on topic
+    miss = [np.eye(d)[0] + np.eye(d)[5] + rng.normal(0, .2, d) for _ in range(50)]      # intact, off topic
+    X = np.stack([feat.features(v, claim, "x") for v in match + miss])
+    y = np.r_[np.zeros(50), np.ones(50)].astype(int)
+    m = ClaimModel(feat).fit(X, y)
+    m.set_threshold(m.predict_proba(X[:50]), 0.05)                                  # <= 5% of matching claims flagged
+    assert m.score(miss[0], claim)[1] and not m.score(match[0], claim)[1]
+    from pipeline.signals import StageResult
+    r = StageResult(stage="claim", ran=True)
+    r.add("claim.inconsistent", "mismatch", route_override="no_auto_approve")
+    assert assess([r], classifier_prob=0.001, config=RiskConfig()).route == "human_review"
+    assert assess([StageResult(stage="claim", ran=True)], classifier_prob=0.001).route == "auto_approve"

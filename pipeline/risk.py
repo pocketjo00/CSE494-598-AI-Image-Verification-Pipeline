@@ -72,6 +72,9 @@ DEFAULT_WEIGHTS: dict[str, float] = {
     # because every marketplace upload is recompressed. Weighting it would penalise
     # honest customers. Keep it for human reviewers and for fitted fusion.
     "structure.double_compression": 0.0,
+    # claim consistency (Stage 4). Not evidence of AI generation, so no score effect;
+    # it blocks auto-approval through route_override="no_auto_approve".
+    "claim.inconsistent": 0.0,
 }
 
 
@@ -188,6 +191,8 @@ def assess(stages: Iterable[StageResult], classifier_prob: float | None = None,
     else:
         route = "human_review"
 
+    if route == "auto_approve" and "no_auto_approve" in overrides:
+        route = "human_review"
     contributions.sort(key=lambda c: -abs(c["weight"]))
     return RiskAssessment(score=round(score, 4), logit=round(logit, 4), route=route,
                           metadata_logit=round(meta, 4), classifier_prob=classifier_prob,

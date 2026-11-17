@@ -68,6 +68,7 @@ class Embedder:
             import open_clip
             model, _, preprocess = open_clip.create_model_and_transforms(arch, pretrained=tag)
             self._encode = model.encode_image
+            self._tokenizer = open_clip.get_tokenizer(arch)
         else:
             from torchvision import transforms as T
             model = torch.hub.load("facebookresearch/dinov2", arch)
@@ -83,6 +84,19 @@ class Embedder:
         with torch.no_grad():
             f = self._encode(x)
         return f.float().cpu().numpy()
+
+    def encode_text(self, texts: list[str], batch_size: int = 64) -> np.ndarray:
+        """CLIP text embeddings in the same space as the image embeddings (open_clip backbones only).
+        Texts longer than CLIP's 77-token context are truncated by the tokenizer."""
+        import torch
+        if not hasattr(self, "_tokenizer"):
+            raise ValueError(f"{self.backbone} has no text encoder")
+        out = []
+        with torch.no_grad():
+            for k in range(0, len(texts), batch_size):
+                tok = self._tokenizer(texts[k:k + batch_size]).to(self.device)
+                out.append(self.model.encode_text(tok).float().cpu().numpy())
+        return np.concatenate(out) if out else np.zeros((0, 0), np.float32)
 
 
 def cache_path(root: Path, backbone: str, perturbation: str | None) -> Path:

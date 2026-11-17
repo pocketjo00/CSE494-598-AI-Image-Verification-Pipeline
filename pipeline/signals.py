@@ -9,8 +9,9 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, Literal
 
-Stage = Literal["intake", "provenance", "exif", "structure", "classifier"]
-RouteOverride = Literal["reject", "review"]
+Stage = Literal["intake", "provenance", "exif", "structure", "classifier", "claim"]
+# "no_auto_approve": the image may still be rejected on other evidence, but never auto-approved.
+RouteOverride = Literal["reject", "review", "no_auto_approve"]
 
 
 @dataclass

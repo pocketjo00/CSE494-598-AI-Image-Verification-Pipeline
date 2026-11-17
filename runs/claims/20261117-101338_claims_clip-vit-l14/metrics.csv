@@ -1,0 +1,45 @@
+split,group,metric,value,n
+val,pair_type=consistent_fake,flag_rate,0.13286713286713286,858
+val,pair_type=honest,flag_rate,0.041237113402061855,97
+val,pair_type=no_damage_shown,flag_rate,0.36363636363636365,143
+val,pair_type=wrong_item,flag_rate,0.65,180
+val,no_damage_shown vs honest,auroc,0.85905846730589,240
+val,no_damage_shown vs honest,auroc_zero_shot_s_claim,0.7555331266671473,240
+val,no_damage_shown vs honest,auroc_zero_shot_s_claim_rel,0.5223127388075842,240
+val,no_damage_shown vs honest,auroc_zero_shot_s_damage_gap,0.8595631172950761,240
+val,wrong_item vs honest,auroc,0.934077892325315,277
+val,wrong_item vs honest,auroc_zero_shot_s_claim,0.9584765177548683,277
+val,wrong_item vs honest,auroc_zero_shot_s_claim_rel,0.9214203894616266,277
+val,wrong_item vs honest,auroc_zero_shot_s_damage_gap,0.556786941580756,277
+val,consistent_fake vs honest,auroc,0.5686083675774397,955
+val,consistent_fake vs honest,auroc_zero_shot_s_claim,0.5690889866147597,955
+val,consistent_fake vs honest,auroc_zero_shot_s_claim_rel,0.45311561290942726,955
+val,consistent_fake vs honest,auroc_zero_shot_s_damage_gap,0.556196380938649,955
+val,consistent_fake generator=gpt-image-2,flag_rate,0.2097902097902098,143
+val,consistent_fake generator=grok-imagine-image,flag_rate,0.13986013986013987,143
+val,consistent_fake generator=nano-banana-2,flag_rate,0.11188811188811189,143
+val,consistent_fake generator=qwen-image-2.0-pro,flag_rate,0.1048951048951049,143
+val,consistent_fake generator=qwen-image-edit-max,flag_rate,0.11188811188811189,143
+val,consistent_fake generator=wan2.7-image-pro,flag_rate,0.11888111888111888,143
+test,pair_type=consistent_fake,flag_rate,0.11522633744855967,972
+test,pair_type=honest,flag_rate,0.05384615384615385,130
+test,pair_type=no_damage_shown,flag_rate,0.35185185185185186,162
+test,pair_type=wrong_item,flag_rate,0.693069306930693,202
+test,no_damage_shown vs honest,auroc,0.8167141500474833,292
+test,no_damage_shown vs honest,auroc_zero_shot_s_claim,0.6717948717948719,292
+test,no_damage_shown vs honest,auroc_zero_shot_s_claim_rel,0.4268281101614435,292
+test,no_damage_shown vs honest,auroc_zero_shot_s_damage_gap,0.8776353276353276,292
+test,wrong_item vs honest,auroc,0.8994287890327494,332
+test,wrong_item vs honest,auroc_zero_shot_s_claim,0.9312261995430312,332
+test,wrong_item vs honest,auroc_zero_shot_s_claim_rel,0.9062833206397563,332
+test,wrong_item vs honest,auroc_zero_shot_s_damage_gap,0.5650609291698401,332
+test,consistent_fake vs honest,auroc,0.508309591642925,1102
+test,consistent_fake vs honest,auroc_zero_shot_s_claim,0.47881449825894273,1102
+test,consistent_fake vs honest,auroc_zero_shot_s_claim_rel,0.36087369420702753,1102
+test,consistent_fake vs honest,auroc_zero_shot_s_damage_gap,0.5622111427666984,1102
+test,consistent_fake generator=gpt-image-2,flag_rate,0.18518518518518517,162
+test,consistent_fake generator=grok-imagine-image,flag_rate,0.10493827160493827,162
+test,consistent_fake generator=nano-banana-2,flag_rate,0.1111111111111111,162
+test,consistent_fake generator=qwen-image-2.0-pro,flag_rate,0.06172839506172839,162
+test,consistent_fake generator=qwen-image-edit-max,flag_rate,0.10493827160493827,162
+test,consistent_fake generator=wan2.7-image-pro,flag_rate,0.12345679012345678,162

@@ -143,6 +143,34 @@ Real-damaged TNR (the share of honest damage photos that pass) gets its own colu
 The **layer-catch** table answers what each layer caught even when the final answer was wrong: for every subclass and generator,
 it shows the share flagged by metadata only, classifier only, both, or neither, plus "final wrong but a layer flagged it".
 
+## Stage 4: claim consistency (`pipeline/claims.py`)
+
+Stage 4 asks whether the photo shows what the claim says. It catches a *different* fraud from AI images: a claim
+that doesn't match its photo, such as "arrived cracked" with an intact item, or a photo of a different product.
+An AI fake made to match its own claim is supposed to pass, so Stage 4 complements the classifier.
+
+```bash
+python -m pipeline claim-check                                  # train on train pairs, threshold on val, test -> runs/claims/<run_id>/
+python -m pipeline analyze photo.jpg --claim "The screen arrived cracked" --risk-config configs/risk_final.json
+```
+
+It reuses the cached CLIP ViT-L/14 image embeddings and encodes only the claim text. A small logistic model combines
+three similarity features: photo vs claim, photo vs claim relative to claims about other product categories, and
+"damaged" vs "intact" prompts. **Only the photo and the claim text are used.** On FraudBench, titles, star ratings
+and damage-type labels exist for some subclasses and not others, so using them would give the answer away.
+
+FraudBench has no mismatched claims, so evaluation builds them inside each split:
+
+| pair type | built from | should be |
+|---|---|---|
+| `honest` | real damaged photo + its own complaint | passed (the threshold flags ≤ 5% of these on val) |
+| `consistent_fake` | AI fake + the damage claim it was made to match | passed |
+| `no_damage_shown` | the original undamaged photo + the damage claim of a fake made from it | flagged |
+| `wrong_item` | a claim + a damaged photo from another product category | flagged |
+
+A flagged claim adds the finding `claim.inconsistent`, which blocks auto-approval (`route_override="no_auto_approve"`).
+It doesn't add to the risk score and can't cause a rejection, because a mismatch isn't evidence of an AI image.
+
 ## How the risk score works (`pipeline/risk.py`)
 
 Each check emits **findings** with stable codes (e.g. `provenance.c2pa_ai_generated`) and no weights.
