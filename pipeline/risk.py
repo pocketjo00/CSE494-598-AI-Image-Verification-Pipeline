@@ -89,6 +89,15 @@ class RiskConfig:
     # False (default): the classifier can send an image to human review but can't
     # auto-reject unless metadata also points to fraud. True lets it reject alone.
     classifier_can_reject: bool = False
+    # How much metadata evidence (summed LLR) counts as corroboration for a classifier-backed
+    # reject. 1.0 means metadata alone puts the odds of fraud at e:1 (~73%) or more. On
+    # FraudBench a single weak finding (e.g. editor segments, 0.5) appears on honest photos,
+    # and with an overconfident classifier that was enough to reject real customers.
+    min_reject_metadata: float = 1.0
+    # False for a detector whose scores were not calibrated on our val split (e.g. an outside
+    # model imported as-is). Its probability isn't a likelihood we can add to the evidence,
+    # so it may send images to review but never auto-approve or auto-reject.
+    classifier_calibrated: bool = True
 
     @classmethod
     def from_json(cls, path: str | Path) -> "RiskConfig":
@@ -163,13 +172,17 @@ def assess(stages: Iterable[StageResult], classifier_prob: float | None = None,
         if score >= cfg.reject_above:
             route = "human_review"     # strong metadata evidence: send to a person now
             reasons.append("Metadata alone exceeds the reject threshold")
+    elif not cfg.classifier_calibrated:
+        route = "human_review"
+        reasons.append("Classifier is not calibrated for this data; it can't approve or reject automatically")
     elif score >= cfg.reject_above:
         route = "reject"
-        if not cfg.classifier_can_reject and meta <= 0:
-            # Only the classifier is suspicious. Its errors land on honest customers,
+        if not cfg.classifier_can_reject and meta < cfg.min_reject_metadata:
+            # The classifier carries the decision. Its errors land on honest customers,
             # so a person decides instead of an automatic rejection.
             route = "human_review"
-            reasons.append("Classifier alone exceeds the reject threshold; no corroborating metadata")
+            reasons.append("Classifier exceeds the reject threshold, but metadata evidence "
+                           f"({meta:.2f}) is below the corroboration minimum ({cfg.min_reject_metadata})")
     elif score <= cfg.approve_below:
         route = "auto_approve"
     else:

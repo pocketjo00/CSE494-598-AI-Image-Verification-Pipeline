@@ -1,0 +1,41 @@
+{
+  "run_id": "20261117-095249_probe_clip-vit-l14",
+  "created": "2026-11-17T09:52:49",
+  "git_commit": "33775b8",
+  "model": "linear_probe",
+  "backbone": "clip-vit-l14",
+  "norm_version": "norm_v2",
+  "C": 0.003,
+  "val_auroc_by_C": {
+    "0.001": 0.8908911601219293,
+    "0.003": 0.8972309741540511,
+    "0.01": 0.8963045501507041,
+    "0.03": 0.8909850832927756,
+    "0.1": 0.883308998693614,
+    "0.3": 0.8781816474124166,
+    "1.0": 0.8741557587711435,
+    "3.0": 0.872200449123526
+  },
+  "threshold_fpr5": 0.779586672782898,
+  "split_seed": "0",
+  "n_train": 5503,
+  "n_val": 1131,
+  "n_test": 1294,
+  "perturbations": [
+    "crop_80",
+    "jpeg_q70",
+    "jpeg_q85",
+    "resize_0.5",
+    "screenshot"
+  ],
+  "logo": true,
+  "risk_config": "default",
+  "policy_approve_below": 0.2,
+  "policy_reject_above": 0.9,
+  "policy_classifier_can_reject": false,
+  "policy_min_reject_metadata": 1.0,
+  "policy_classifier_calibrated": true,
+  "shortcut_auroc_raw": 0.9999999999999999,
+  "shortcut_auroc_normalized": 0.5549500932955039,
+  "notes": "reject rule v2: metadata >= 1.0 to corroborate"
+}

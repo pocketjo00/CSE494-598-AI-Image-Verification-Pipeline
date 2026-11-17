@@ -231,7 +231,7 @@ def cmd_train_probe(a: argparse.Namespace) -> None:
         "model": "linear_probe", "backbone": a.backbone, "norm_version": NORM_VERSION, "C": probe.C,
         "val_auroc_by_C": probe.val_auroc_by_C, "threshold_fpr5": probe.threshold_fpr5,
         "split_seed": _split_seed(Path(a.splits)), "n_train": len(tr), "n_val": len(va), "n_test": len(te),
-        "perturbations": sorted(robust_p), "logo": not a.no_logo, "risk_config": a.risk_config or "default",
+        "perturbations": sorted(robust_p), "logo": not a.no_logo, "risk_config": a.risk_config or "default", **_policy(risk_cfg),
         "shortcut_auroc_raw": sc.get("raw"), "shortcut_auroc_normalized": sc.get("normalized"), "notes": a.notes or "",
     }
     write_run(run_dir, config, pred, pd.DataFrame(metrics), layer)
@@ -239,6 +239,14 @@ def cmd_train_probe(a: argparse.Namespace) -> None:
     print((run_dir / "summary.md").read_text())
     print(f"Run saved to {run_dir}/ (results.xlsx, summary.md, predictions.csv, metrics.csv)")
     print(f"Cross-run summary: {a.runs}/SUMMARY.md and {a.runs}/all_runs.xlsx")
+
+
+def _policy(cfg: RiskConfig) -> dict[str, Any]:
+    """The routing rules a run was scored under, so runs with different policies stay comparable."""
+    return {"policy_approve_below": cfg.approve_below, "policy_reject_above": cfg.reject_above,
+            "policy_classifier_can_reject": cfg.classifier_can_reject,
+            "policy_min_reject_metadata": cfg.min_reject_metadata,
+            "policy_classifier_calibrated": cfg.classifier_calibrated}
 
 
 def _split_seed(path: Path) -> Any:
@@ -289,14 +297,15 @@ def cmd_import_preds(a: argparse.Namespace) -> None:
                   "so its raw probabilities are used unchanged")
     elif any(r["y"] == "0" for r in val):
         thr5 = fpr5_threshold(np.array([p[r["image_id"]] for r in val if r["y"] == "0"]))
+    risk_cfg = RiskConfig(classifier_calibrated=calib["calibration"].startswith("platt"))
     pred, metrics, layer = evaluate_predictions(manifest, split, p, robust_p, thr5, _load_signals(Path(a.signals)),
-                                                RiskConfig())
+                                                risk_cfg)
     run_dir = new_run_dir(Path(a.runs), f"external_{a.name}")
     n = {s: int((pred.split == s).sum()) for s in ("train", "val", "test")}
     write_run(run_dir, {"model": a.name, "backbone": "external", "norm_version": a.norm_version,
                         "threshold_fpr5": thr5, "split_seed": _split_seed(Path(a.splits)),
                         "n_train": n["train"], "n_val": n["val"], "n_test": n["test"],
-                        "source_file": str(a.preds), **calib, "notes": a.notes or ""}, pred, pd.DataFrame(metrics), layer)
+                        "source_file": str(a.preds), **calib, **_policy(risk_cfg), "notes": a.notes or ""}, pred, pd.DataFrame(metrics), layer)
     rebuild_index(Path(a.runs))
     print((run_dir / "summary.md").read_text())
 

@@ -1,0 +1,21 @@
+{
+  "run_id": "20261117-095256_external_cospy",
+  "created": "2026-11-17T09:52:56",
+  "git_commit": "33775b8",
+  "model": "cospy",
+  "backbone": "external",
+  "norm_version": "norm_v2",
+  "threshold_fpr5": 0.9890595674514772,
+  "split_seed": "0",
+  "n_train": 0,
+  "n_val": 1131,
+  "n_test": 1294,
+  "source_file": "data/cospy_preds.csv",
+  "calibration": "skipped_nonpositive_slope",
+  "policy_approve_below": 0.2,
+  "policy_reject_above": 0.9,
+  "policy_classifier_can_reject": false,
+  "policy_min_reject_metadata": 1.0,
+  "policy_classifier_calibrated": false,
+  "notes": "CO-SPY zero-shot; reject rule v2, uncalibrated -> review only"
+}

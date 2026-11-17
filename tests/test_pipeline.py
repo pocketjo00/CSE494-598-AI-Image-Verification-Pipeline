@@ -14,6 +14,7 @@ from pipeline.metadata.exif_check import check_exif
 from pipeline.metadata.provenance import check_provenance
 from pipeline.metadata.structure import check_structure, estimate_jpeg_quality
 from pipeline.risk import RiskConfig, assess
+from pipeline.signals import StageResult
 
 
 def codes(result):
@@ -224,6 +225,29 @@ def test_risk_routing(tmp_path):
     assert assess(stages, classifier_prob=0.99).route == "human_review"     # classifier alone can't auto-reject
     assert assess(stages, classifier_prob=0.99, config=RiskConfig(classifier_can_reject=True)).route == "reject"
     assert assess(stages, classifier_prob=0.6).route == "human_review"
+
+
+def test_reject_needs_meaningful_corroboration():
+    def stages(*codes):
+        r = StageResult(stage="t", ran=True)
+        for c in codes:
+            r.add(c, c)
+        return [r]
+    weak = stages("structure.editor_segments")                                    # 0.5: seen on honest photos
+    medium = stages("intake.extension_mismatch", "structure.lossless_format", "structure.generator_resolution")  # 1.0
+    assert assess(weak, classifier_prob=0.99).route == "human_review"
+    assert assess(medium, classifier_prob=0.99).route == "reject"
+    assert assess(weak, classifier_prob=0.99, config=RiskConfig(min_reject_metadata=0.5)).route == "reject"
+
+
+def test_uncalibrated_classifier_never_routes_automatically():
+    r = StageResult(stage="t", ran=True)
+    r.add("intake.extension_mismatch", "x")
+    cfg = RiskConfig(classifier_calibrated=False)
+    for p in (0.001, 0.5, 0.999):
+        assert assess([r], classifier_prob=p, config=cfg).route == "human_review"
+    r.add("provenance.c2pa_ai_generated", "x", route_override="reject")
+    assert assess([r], classifier_prob=0.001, config=cfg).route == "reject"        # forced routes still apply
 
 
 def test_risk_metadata_credit_is_capped(tmp_path):

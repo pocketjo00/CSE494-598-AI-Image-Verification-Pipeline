@@ -154,7 +154,8 @@ logit(risk) = prior_logodds + clip(Σ metadata LLRs, -1, +8) + w · logit(p_clas
 
 - **Metadata can only lower suspicion a little** (capped at −1), because present metadata is easy to forge and missing metadata proves nothing. `exif.absent` has weight 0.
 - **Without the classifier score, nothing is auto-approved.** The route stays `pending_classifier` unless a finding forces `reject` (a C2PA manifest declaring AI generation) or `human_review` (custody hash mismatch, C2PA integrity failure, file won't decode).
-- **The classifier alone can't auto-reject.** If only the classifier is suspicious (metadata adds nothing), a score above the reject threshold goes to `human_review` instead, because classifier mistakes land on honest customers. Set `classifier_can_reject: true` in a risk config to change this.
+- **The classifier alone can't auto-reject.** A score above the reject threshold only rejects when metadata adds at least `min_reject_metadata` (default 1.0 log-odds, i.e. metadata alone puts the odds of fraud at e:1) on its own. Otherwise the image goes to `human_review`, because classifier mistakes land on honest customers. A single weak finding such as editor segments (0.5) also shows up on honest photos, so it doesn't count. Set `classifier_can_reject: true` in a risk config to let the classifier reject alone.
+- **Uncalibrated detectors only route to review.** `import-preds` sets `classifier_calibrated: false` when it can't calibrate an outside detector on val. Such a score can then send an image to `human_review` but never auto-approve or auto-reject.
 - The classifier's probability is calibrated at a 50/50 prior (balanced Platt scaling on val), so the real-world base rate lives only in `prior_logodds`.
 - The weights are hand-set starting values. After screening the validation split, fit them with `risk.fit_weights()` on the `f:*` columns, save with `RiskConfig.to_json()`, and rerun `screen --risk-config weights.json`.
 
