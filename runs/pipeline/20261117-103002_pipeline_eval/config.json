@@ -1,0 +1,21 @@
+{
+  "run_id": "20261117-103002_pipeline_eval",
+  "created": "2026-11-17T10:30:02",
+  "git_commit": "6345985",
+  "split": "test",
+  "probe_run": "20261117-095249_probe_clip-vit-l14",
+  "claims_run": "20261117-101338_claims_clip-vit-l14",
+  "risk_config": "configs/risk_final.json",
+  "policy_approve_below": 0.06,
+  "policy_reject_above": 0.9,
+  "policy_classifier_can_reject": false,
+  "policy_min_reject_metadata": 1.0,
+  "policy_classifier_calibrated": true,
+  "n_cases": {
+    "ai_fake": 972,
+    "wrong_item": 202,
+    "no_damage_shown": 162,
+    "honest": 130
+  },
+  "notes": "Step 5 with claim score in the risk score (w_claim 2.21, one-sided, excluded from reject)"
+}

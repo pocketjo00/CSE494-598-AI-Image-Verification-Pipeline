@@ -347,3 +347,18 @@ def test_pipeline_eval_grading_flags_and_ablation():
     h = headline(c.reset_index())
     assert h["legit_wrongfully_rejected"] == 0 and h["fraud_missed"] == 0
     assert wrong_but_flagged(c.reset_index()).n.sum() == 0
+
+
+def test_claim_term_moves_approvals_to_review_but_never_rejects():
+    r = StageResult(stage="structure", ran=True)
+    r.add("structure.generator_resolution", "x")                     # corroborating metadata (>= 1.0 below)
+    cfg = RiskConfig(claim_weight=3.0, weights={**RiskConfig().weights, "structure.generator_resolution": 1.2})   # sigmoid(1.2) = 0.77 < 0.90
+    clean = [StageResult(stage="structure", ran=True)]
+    assert assess(clean, classifier_prob=0.01, config=cfg).route == "auto_approve"
+    a = assess(clean, classifier_prob=0.01, config=cfg, claim_prob=0.99)
+    assert a.route == "human_review" and any(c["code"] == "claim.prob" for c in a.contributions)
+    assert assess(clean, classifier_prob=0.01, config=cfg, claim_prob=0.2).route == "auto_approve"   # one-sided
+    # metadata corroborates and the claim term pushes the score past 0.90, but it must not reject
+    b = assess([r], classifier_prob=0.5, config=cfg, claim_prob=0.999)
+    assert b.score >= cfg.reject_above and b.route == "human_review"
+    assert assess([r], classifier_prob=0.999, config=cfg).route == "reject"   # rejection still possible without it

@@ -168,8 +168,17 @@ FraudBench has no mismatched claims, so evaluation builds them inside each split
 | `no_damage_shown` | the original undamaged photo + the damage claim of a fake made from it | flagged |
 | `wrong_item` | a claim + a damaged photo from another product category | flagged |
 
-A flagged claim adds the finding `claim.inconsistent`, which blocks auto-approval (`route_override="no_auto_approve"`).
-It doesn't add to the risk score and can't cause a rejection, because a mismatch isn't evidence of an AI image.
+Stage 4 reaches the route in two ways:
+
+- **A hard flag.** A flagged claim adds the finding `claim.inconsistent`, which blocks auto-approval
+  (`route_override="no_auto_approve"`).
+- **A graded score.** The risk score also gets `claim_weight · max(0, logit(p_inconsistent))`. The weight is fitted on
+  val cases with `python -m pipeline fit-claim-weight --probe-run runs/<probe_run>`; it's 2.21 in `configs/risk_final.json`.
+  It's one-sided, so a matching claim earns no credit, because AI fakes are made to match their claims.
+
+**The reject decision ignores Stage 4 completely**, so a claim mismatch can turn an approval into a review but can
+never cause a rejection. A mismatch isn't evidence of an AI image. The policy without the claim term is kept in
+`configs/risk_final_v1_no_claim.json`.
 
 ## Step 5: end-to-end routing evaluation (`pipeline/pipeline_eval.py`)
 

@@ -101,6 +101,10 @@ class RiskConfig:
     # model imported as-is). Its probability isn't a likelihood we can add to the evidence,
     # so it may send images to review but never auto-approve or auto-reject.
     classifier_calibrated: bool = True
+    # Stage 4 claim score, added as w_claim * max(0, logit(p_inconsistent)). One-sided: an
+    # inconsistent claim adds suspicion, but a matching claim earns no credit, because AI
+    # fakes are made to match their claims. 0 disables it. Fit with `fit-claim-weight`.
+    claim_weight: float = 0.0
 
     @classmethod
     def from_json(cls, path: str | Path) -> "RiskConfig":
@@ -122,7 +126,7 @@ ROUTING_RULES = {
     "pending_classifier": "No classifier score yet; nothing is auto-approved",
     "metadata_alone_strong": "No classifier score, but metadata alone exceeds the reject threshold: review now",
     "uncalibrated_classifier": "Classifier not calibrated on val: it may not approve or reject",
-    "reject_threshold": "Risk >= reject threshold and metadata corroborates (>= min_reject_metadata)",
+    "reject_threshold": "Risk (without the claim term) >= reject threshold and metadata corroborates (>= min_reject_metadata)",
     "reject_downgraded": "Risk >= reject threshold, but metadata does not corroborate: review instead",
     "approve_threshold": "Risk <= approve threshold",
     "approve_blocked_by_claim": "Risk <= approve threshold, but the claim does not match the photo: review",
@@ -157,7 +161,7 @@ def _logit(p: float, eps: float = 1e-4) -> float:
 
 
 def assess(stages: Iterable[StageResult], classifier_prob: float | None = None,
-           config: RiskConfig | None = None) -> RiskAssessment:
+           config: RiskConfig | None = None, claim_prob: float | None = None) -> RiskAssessment:
     cfg = config or RiskConfig()
     findings: list[Finding] = [f for s in stages for f in s.findings]
 
@@ -179,6 +183,14 @@ def assess(stages: Iterable[StageResult], classifier_prob: float | None = None,
         logit += clf
         contributions.append({"code": "classifier.prob", "weight": round(clf, 4),
                               "message": f"AI-image classifier p={classifier_prob:.3f}"})
+    # The reject decision ignores the claim term: a mismatched claim is not evidence of AI,
+    # so it may move a case from approval to review but never into rejection.
+    score_for_reject = _sigmoid(logit)
+    if claim_prob is not None and cfg.claim_weight:
+        cl = cfg.claim_weight * max(0.0, _logit(claim_prob))
+        logit += cl
+        contributions.append({"code": "claim.prob", "weight": round(cl, 4),
+                              "message": f"Claim/photo inconsistency p={claim_prob:.3f}"})
     score = _sigmoid(logit)
 
     overrides = [f.route_override for f in findings if f.route_override]
@@ -195,7 +207,7 @@ def assess(stages: Iterable[StageResult], classifier_prob: float | None = None,
     elif not cfg.classifier_calibrated:
         route, rule = "human_review", "uncalibrated_classifier"
         reasons.append("Classifier is not calibrated for this data; it can't approve or reject automatically")
-    elif score >= cfg.reject_above:
+    elif score_for_reject >= cfg.reject_above:
         route, rule = "reject", "reject_threshold"
         if not cfg.classifier_can_reject and meta < cfg.min_reject_metadata:
             # The classifier carries the decision. Its errors land on honest customers,

@@ -61,7 +61,8 @@ def route_case(stages: list[StageResult], p_ai: float | None, claim_flag: bool, 
     use = (intake if drop != "intake" else []) + (meta if drop != "metadata" else [])
     if drop != "claim":
         use = use + [_claim_stage(claim_flag, p_claim)]
-    return assess(use, classifier_prob=None if drop == "classifier" else p_ai, config=cfg)
+    return assess(use, classifier_prob=None if drop == "classifier" else p_ai, config=cfg,
+                  claim_prob=None if drop == "claim" else p_claim)
 
 
 def outcome(fraud: int, route: str) -> str:
@@ -87,7 +88,7 @@ def build_cases(pairs: pd.DataFrame, preds: pd.DataFrame, signals: dict[str, lis
                "flag_intake": int(_flag(intake, cfg)), "flag_metadata": int(_flag(meta, cfg)),
                "flag_classifier": int(pa >= clf_threshold), "flag_claim": int(r.flagged),
                "p_ai": pa, "p_claim_inconsistent": float(r.p_inconsistent),
-               "risk_score": a.score, "metadata_logit": a.metadata_logit, "route": a.route,
+               "risk_score": a.score, "risk_logit": a.logit, "metadata_logit": a.metadata_logit, "route": a.route,
                "decided_by": a.decided_by}
         row["outcome"] = outcome(row["fraud"], a.route)
         row["final_correct"] = int(row["outcome"] in ("correct", "caught_auto", "caught_review"))

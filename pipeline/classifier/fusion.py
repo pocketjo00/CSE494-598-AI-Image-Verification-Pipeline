@@ -146,3 +146,18 @@ def route_summary(subclass: np.ndarray, route: list[str]) -> dict[str, float]:
         "pipeline_balanced_acc": float(((route[fake] != "auto_approve").mean() + (route[real] == "auto_approve").mean()) / 2),
         "review_load": float((route == "human_review").mean()),
     }
+
+
+def fit_claim_weight(base_logit: np.ndarray, p_claim: np.ndarray, fraud: np.ndarray, max_weight: float = 5.0) -> float:
+    """Fit w_claim >= 0 for the one-sided claim term on val photo+claim cases, holding the
+    rest of the score (prior + metadata + classifier) fixed as an offset. Honest claims and
+    fraud each get half of the total weight."""
+    from scipy.optimize import minimize_scalar
+    f = np.maximum(0.0, _logit(p_claim))
+    y = np.asarray(fraud, dtype=float)
+    w = np.where(y == 0, 0.5 / max(1, (y == 0).sum()), 0.5 / max(1, (y == 1).sum()))
+
+    def nll(wc: float) -> float:
+        q = 1 / (1 + np.exp(-(base_logit + wc * f)))
+        return float(-(w * (y * np.log(q + 1e-12) + (1 - y) * np.log(1 - q + 1e-12))).sum())
+    return float(minimize_scalar(nll, bounds=(0.0, max_weight), method="bounded").x)

@@ -9,6 +9,7 @@
   fit-fusion    fit fusion weights + thresholds on val for an existing run -> runs/<run_id>/
   claim-check   Stage 4: train/evaluate photo-claim consistency (CLIP)    -> runs/claims/<run_id>/
   evaluate-pipeline  Step 5: all four stages + routing, per-step attribution -> runs/pipeline/<run_id>/
+  fit-claim-weight   fit the Stage 4 claim weight in the risk score on val     -> a risk config JSON
   analyze       one or more images, no labels: intake + metadata + classifier + route
   report        rebuild runs/runs_index.csv, runs/all_runs.xlsx, runs/SUMMARY.md
 """
@@ -567,6 +568,30 @@ def cmd_evaluate_pipeline(a: argparse.Namespace) -> None:
     print(f"Run saved to {run_dir}/ (cases.csv, results.xlsx, summary.md)")
 
 
+def cmd_fit_claim_weight(a: argparse.Namespace) -> None:
+    """Fit w_claim on val photo+claim cases with everything else in the policy held fixed,
+    then write the policy with the claim term to --out."""
+    import pandas as pd
+    from dataclasses import replace
+    from ..pipeline_eval import build_cases, routing_table
+    from .fusion import fit_claim_weight
+
+    claims_run = Path(a.claims_run) if a.claims_run else _latest_claim_model(Path(a.runs)).parent
+    base = RiskConfig.from_json(a.risk_config)
+    pairs = pd.read_csv(claims_run / "pairs.csv")
+    preds = pd.read_csv(Path(a.probe_run) / "predictions.csv")
+    signals = _load_signals(Path(a.signals))
+    v = build_cases(pairs[pairs.split == "val"], preds, signals, replace(base, claim_weight=0.0))
+    w = round(fit_claim_weight(v.risk_logit.values, v.p_claim_inconsistent.values, v.fraud.values), 4)
+    new = replace(base, claim_weight=w)
+    after = build_cases(pairs[pairs.split == "val"], preds, signals, new)
+    print(f"w_claim = {w} (fitted on {len(v)} val cases from {claims_run.name})")
+    for name, c in (("before", v), ("after", after)):
+        print(f"\nval routing {name}:\n" + routing_table(c).round(3).to_string(index=False))
+    new.to_json(a.out)
+    print(f"\nWrote {a.out}")
+
+
 def _latest_claim_model(runs: Path) -> Path | None:
     c = sorted((runs / "claims").glob("*/claim_model.joblib"))
     return c[-1] if c else None
@@ -625,7 +650,8 @@ def cmd_analyze(a: argparse.Namespace) -> None:
                         cr.add("claim.inconsistent", f"Photo doesn't appear to match the claim (p={p_inc:.2f})",
                                route_override="no_auto_approve", p_inconsistent=p_inc)
                     stages.append(cr)
-        risk = assess(stages, classifier_prob=prob, config=cfg)
+        p_claim = next((s.features.get("p_inconsistent") for s in stages if s.stage == "claim"), None)
+        risk = assess(stages, classifier_prob=prob, config=cfg, claim_prob=p_claim)
         if log:
             log.append("analyze", rec.sha256, route=risk.route, score=risk.score, classifier_prob=prob, model_run=run.name)
         results.append({"path": str(path), "sha256": rec.sha256, "classifier_prob": prob, **risk.to_dict(),
@@ -753,6 +779,15 @@ def register(sub: argparse._SubParsersAction, workers: int) -> None:
     ep.add_argument("--runs", default="runs")
     ep.add_argument("--notes", default="")
     ep.set_defaults(fn=cmd_evaluate_pipeline)
+
+    fc = sub.add_parser("fit-claim-weight", help="fit the Stage 4 claim weight in the risk score on val")
+    fc.add_argument("--probe-run", required=True)
+    fc.add_argument("--claims-run", default=None)
+    fc.add_argument("--risk-config", default="configs/risk_final.json", help="policy to extend (all else held fixed)")
+    fc.add_argument("--out", default="configs/risk_final.json")
+    fc.add_argument("--signals", default=str(DATA / "screen/signals.jsonl"))
+    fc.add_argument("--runs", default="runs")
+    fc.set_defaults(fn=cmd_fit_claim_weight)
 
     i = sub.add_parser("import-preds", help="evaluate an external detector's predictions CSV")
     i.add_argument("--name", required=True)

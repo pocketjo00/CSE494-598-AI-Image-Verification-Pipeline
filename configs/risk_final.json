@@ -37,7 +37,8 @@
     "structure.thumbnail_mismatch": 2.0,
     "structure.thumbnail_aspect_mismatch": 1.0,
     "structure.thumbnail_corrupt": 0.5,
-    "structure.double_compression": 0.0
+    "structure.double_compression": 0.0,
+    "claim.inconsistent": 0.0
   },
   "prior_logodds": -1.5126,
   "classifier_weight": 0.8418,
@@ -47,5 +48,6 @@
   "reject_above": 0.9,
   "classifier_can_reject": false,
   "min_reject_metadata": 1.0,
-  "classifier_calibrated": true
+  "classifier_calibrated": true,
+  "claim_weight": 2.2057
 }
