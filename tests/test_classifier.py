@@ -7,8 +7,10 @@ import pytest
 from PIL import Image
 
 from pipeline.classifier.evaluate import binary_metrics, grouped_metrics, layer_catch_table
-from pipeline.classifier.preprocess import PERTURBATIONS, normalize, normalize_bytes
-from pipeline.classifier.probe import train_probe
+from pipeline.classifier.export import export_images
+from pipeline.classifier.preprocess import (PERTURBATIONS, load_normalized, normalize, normalize_bytes,
+                                            normalized_bytes_from_path, normalized_path)
+from pipeline.classifier.probe import ScoreCalibrator, train_probe
 from pipeline.classifier.runs import rebuild_index, write_run
 from pipeline.classifier.splits import make_splits
 
@@ -127,3 +129,50 @@ def test_run_records_and_cross_run_index(tmp_path):
     assert (tmp_path / "all_runs.xlsx").exists() and "Results across all runs" in (tmp_path / "SUMMARY.md").read_text()
     sheets = pd.ExcelFile(tmp_path / idx.run_id[0] / "results.xlsx").sheet_names
     assert sheets[0] == "Summary" and "Predictions" in sheets and "Layer catches" in sheets
+
+
+def test_score_calibrator_is_monotonic_and_balanced():
+    rng = np.random.default_rng(0)
+    y = np.r_[np.zeros(100, int), np.ones(300, int)]                 # 3:1 like FraudBench
+    raw = 1 / (1 + np.exp(-(rng.normal(0, 1, 400) + 2.5 * y + 3)))  # overconfident: most scores near 1
+    cal = ScoreCalibrator().fit(raw, y)
+    p = cal.transform(raw)
+    assert (np.diff(p[np.argsort(raw)]) >= -1e-12).all()             # order kept, so AUROC unchanged
+    assert binary_metrics(y, p, 0.5)["auroc"] == binary_metrics(y, raw, 0.5)["auroc"]
+    assert abs(p[y == 0].mean() - (1 - p[y == 1].mean())) < 0.1       # balanced: no 3:1 prior baked in
+    assert (p[y == 0] >= cal.threshold_fpr5).mean() <= 0.06
+
+
+def test_export_matches_what_the_probe_sees(tmp_path):
+    raw, norm = tmp_path / "raw", tmp_path / "norm"
+    rows, split = [], {}
+    for k, s in enumerate(["val", "test", "train"]):
+        p = raw / f"img{k}.png"
+        p.parent.mkdir(exist_ok=True)
+        photo(700 + 50 * k, 500).save(p)
+        rows.append({"image_id": f"cat/Positive/Review_00{k}/Image_{k}", "rel_path": p.name, "y": str(k % 2),
+                     "generator": ""})
+        split[rows[-1]["image_id"]] = s
+    pre = normalized_path(norm, rows[0]["image_id"])               # one image already normalized on disk
+    pre.parent.mkdir(parents=True)
+    pre.write_bytes(normalized_bytes_from_path(raw / rows[0]["rel_path"]))
+    out = tmp_path / "x.zip"
+    counts = export_images(rows, split, raw, norm, out, perturbations=("jpeg_q70", "crop_80"), workers=1)
+    assert counts == {"clean": 2, "jpeg_q70": 1, "crop_80": 1}       # train skipped; perturbations on test only
+    import zipfile
+    with zipfile.ZipFile(out) as z:
+        idx = list(pd.read_csv(z.open("index.csv")).itertuples())
+        for r in idx:
+            got = np.asarray(Image.open(z.open(r.file)).convert("RGB"))
+            src = next(x for x in rows if x["image_id"] == r.image_id)
+            pert = None if r.condition == "clean" else r.condition
+            want = np.asarray(load_normalized(raw / src["rel_path"], pert))
+            assert got.shape == (512, 512, 3) and (got == want).all()
+
+
+def test_score_calibrator_never_flips_a_detector():
+    rng = np.random.default_rng(1)
+    y = np.r_[np.zeros(200, int), np.ones(200, int)]
+    raw = 1 / (1 + np.exp(-(rng.normal(0, 1, 400) - 0.5 * y)))       # slightly backwards detector
+    cal = ScoreCalibrator().fit(raw, y)
+    assert not cal.applied and np.allclose(cal.transform(raw), raw)  # passed through, AUROC stays < 0.5

@@ -26,6 +26,48 @@ def _balanced_weights(y: np.ndarray) -> np.ndarray:
     return np.where(y == 1, len(y) / (2 * pos), len(y) / (2 * neg))
 
 
+def fpr5_threshold(p_reals: np.ndarray) -> float:
+    """Probability threshold that flags ~5% of the given real images."""
+    reals = np.sort(np.asarray(p_reals, dtype=float))
+    if not len(reals):
+        return 0.5
+    return float(reals[min(len(reals) - 1, int(np.ceil(0.95 * len(reals))))])
+
+
+@dataclass
+class ScoreCalibrator:
+    """Platt scaling for an outside detector's probabilities, fitted on val with
+    balanced weights so the output means "P(AI) at a 50/50 prior", the same as the
+    probe. Fitting happens on logit(p): uncalibrated detectors often pile scores
+    near 0 or 1, and the logit spreads them out again. The map is monotonic, so
+    AUROC doesn't change; only the thresholds and the fused risk score do."""
+    coef: float = 1.0
+    intercept: float = 0.0
+    threshold_fpr5: float = 0.5
+    applied: bool = False      # False when the fit was rejected and scores pass through unchanged
+
+    @staticmethod
+    def _logit(p: np.ndarray) -> np.ndarray:
+        p = np.clip(np.asarray(p, dtype=float), 1e-6, 1 - 1e-6)
+        return np.log(p / (1 - p))
+
+    def fit(self, p_val: np.ndarray, y_val: np.ndarray) -> "ScoreCalibrator":
+        y_val = np.asarray(y_val, dtype=int)
+        lr = LogisticRegression(C=1e6).fit(self._logit(p_val).reshape(-1, 1), y_val,
+                                           sample_weight=_balanced_weights(y_val))
+        coef, intercept = float(lr.coef_[0, 0]), float(lr.intercept_[0])
+        # A slope <= 0 means the detector ranks val no better than chance, or backwards. Calibrating
+        # would flip its scores using our labels, which turns a zero-shot baseline into a fitted one.
+        # Keep the raw scores instead, so the reported AUROC is the detector's own.
+        if coef > 0:
+            self.coef, self.intercept, self.applied = coef, intercept, True
+        self.threshold_fpr5 = fpr5_threshold(self.transform(np.asarray(p_val)[y_val == 0]))
+        return self
+
+    def transform(self, p: np.ndarray) -> np.ndarray:
+        return 1 / (1 + np.exp(-(self.coef * self._logit(p) + self.intercept)))
+
+
 @dataclass
 class Probe:
     C: float
@@ -47,9 +89,8 @@ class Probe:
         s = self.decision(Xval).reshape(-1, 1)
         self.platt = LogisticRegression(C=1e6).fit(s, yval, sample_weight=_balanced_weights(yval))
         p = self.predict_proba(Xval)
-        reals = np.sort(p[yval == 0])
-        if len(reals):
-            self.threshold_fpr5 = float(reals[min(len(reals) - 1, int(np.ceil(0.95 * len(reals))))])
+        if (yval == 0).any():
+            self.threshold_fpr5 = fpr5_threshold(p[yval == 0])
         return self
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:

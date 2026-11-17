@@ -1,0 +1,16 @@
+{
+  "run_id": "20261117-093118_external_cospy",
+  "created": "2026-11-17T09:31:18",
+  "git_commit": "f9edcbc",
+  "model": "cospy",
+  "backbone": "external",
+  "norm_version": "norm_v2",
+  "threshold_fpr5": 0.9890595674514772,
+  "split_seed": "0",
+  "n_train": 0,
+  "n_val": 1131,
+  "n_test": 1294,
+  "source_file": "data/cospy_preds.csv",
+  "calibration": "skipped_nonpositive_slope",
+  "notes": "CO-SPY fusion, sd-v1_4 pretrained checkpoint, zero-shot (no FraudBench training), Colab GPU"
+}

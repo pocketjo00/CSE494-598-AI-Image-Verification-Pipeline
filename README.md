@@ -84,8 +84,21 @@ scripts/run_step3.sh          # everything below, in order; safe to re-run (cach
 | 2 | `python -m pipeline split` | 70/15/15 train/val/test, grouped by `source_group` so a fake never lands in a different split from its original. → `data/splits.csv` |
 | 3 | `python -m pipeline embed --backbone clip-vit-l14 --robustness` | Frozen CLIP embeddings, cached as `.npz`. `--robustness` also embeds the test split after JPEG Q70/Q85, a 0.5× resize, an 80% crop and a screenshot. → `data/embeddings/` |
 | 4 | `python -m pipeline train-probe --backbone clip-vit-l14` | Logistic regression on the embeddings. C is picked on val, probabilities are calibrated on val, then it evaluates: test metrics, per generator / category, robustness, leave-one-generator-out retraining, a shortcut check, and the full pipeline (metadata + classifier → route) on the original files. → `runs/<run_id>/` |
-| 5 | `python -m pipeline import-preds --name cospy --preds cospy.csv` | Evaluates an outside detector's predictions (columns `image_id,prob`, optionally `prob_<perturbation>`) with the same metrics and reports. |
+| 5 | `python -m pipeline import-preds --name cospy --preds cospy.csv` | Evaluates an outside detector's predictions (columns `image_id,prob`, optionally `prob_<perturbation>`) with the same metrics and reports. Scores are Platt-calibrated on val first, like the probe (`--no-calibrate` to skip). |
 | 6 | `python -m pipeline report` | Rebuilds the cross-run index, workbook and summary. |
+
+### Outside detector baseline: CO-SPY (zero-shot, Colab GPU)
+
+CO-SPY needs a GPU, so it runs in Colab on the same normalized pixels the probe sees:
+
+1. `python -m pipeline export-images` zips the val and test images plus the five perturbed test sets, with an
+   `index.csv` mapping each file to its `image_id` → `data/export/fraudbench_norm_v2.zip` (~580 MB).
+2. Upload the zip to Google Drive under `MyDrive/fraudbench/`, open
+   [notebooks/cospy_fraudbench.ipynb](notebooks/cospy_fraudbench.ipynb) in Colab with a T4 GPU, and run all cells.
+   The notebook uses CO-SPY's released `sd-v1_4` checkpoint as-is, never trained on FraudBench, and writes `cospy_preds.csv`.
+3. `python -m pipeline import-preds --name cospy --preds cospy_preds.csv --notes "CO-SPY sd-v1_4 pretrained, zero-shot"`.
+
+Val is exported only to calibrate the scores and set the 5%-FPR threshold. Add `--splits-to-export train val test` only to fine-tune.
 
 Backbones: `clip-vit-l14` (the UnivFD setup, main model), `clip-vit-b16` (about 4× faster), `dinov2-vitb14`.
 

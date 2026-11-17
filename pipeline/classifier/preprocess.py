@@ -103,13 +103,19 @@ PERTURBATIONS: dict[str, Callable[[Image.Image], Image.Image]] = {
 }
 
 
-def load_normalized(path: str | os.PathLike, perturbation: str | None = None) -> Image.Image:
+def normalized_bytes_from_path(path: str | os.PathLike, perturbation: str | None = None) -> bytes:
+    """Raw file -> (optional perturbation) -> normalized JPEG bytes. Used for both
+    embedding and exporting, so outside detectors see exactly the pixels the probe saw."""
     with Image.open(path) as im:
         im.load()
         im = ImageOps.exif_transpose(im)
         if perturbation:
             im = PERTURBATIONS[perturbation](im)
-        return normalize(im)
+        return normalize_bytes(im)
+
+
+def load_normalized(path: str | os.PathLike, perturbation: str | None = None) -> Image.Image:
+    return Image.open(io.BytesIO(normalized_bytes_from_path(path, perturbation))).convert("RGB")
 
 
 # ------------------------------------------------------- normalize to disk

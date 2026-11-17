@@ -4,6 +4,7 @@
   split         grouped 70/15/15 train/val/test                            -> data/splits.csv
   embed         frozen-backbone embeddings (+ robustness variants)         -> data/embeddings/
   train-probe   train + calibrate + evaluate a linear probe                -> runs/<run_id>/
+  export-images package normalized images for an outside detector            -> data/export/*.zip
   import-preds  evaluate an outside model's predictions (CO-SPY etc.)      -> runs/<run_id>/
   analyze       one or more images, no labels: intake + metadata + classifier + route
   report        rebuild runs/runs_index.csv, runs/all_runs.xlsx, runs/SUMMARY.md
@@ -254,6 +255,7 @@ def cmd_import_preds(a: argparse.Namespace) -> None:
     columns are scored as robustness sets."""
     import pandas as pd
     from .preprocess import PERTURBATIONS
+    from .probe import ScoreCalibrator, fpr5_threshold
     from .runs import new_run_dir, rebuild_index, write_run
     from .splits import read_splits
 
@@ -261,10 +263,32 @@ def cmd_import_preds(a: argparse.Namespace) -> None:
     split = read_splits(Path(a.splits))
     df = pd.read_csv(a.preds)
     p = dict(zip(df.image_id, df[a.prob_col].astype(float)))
-    robust_p = {pert: dict(zip(df.image_id, df[f"{a.prob_col}_{pert}"].astype(float)))
+    # Perturbed scores usually exist for test only, so blank cells (other splits) are skipped.
+    robust_p = {pert: {i: float(v) for i, v in zip(df.image_id, df[f"{a.prob_col}_{pert}"]) if pd.notna(v)}
                 for pert in PERTURBATIONS if f"{a.prob_col}_{pert}" in df}
-    val_reals = [p[r["image_id"]] for r in manifest if split.get(r["image_id"]) == "val" and r["y"] == "0" and r["image_id"] in p]
-    thr5 = float(np.quantile(val_reals, 0.95)) if val_reals else None
+    missing = [k for k, v in p.items() if not np.isfinite(v)]
+    if missing:
+        raise SystemExit(f"{len(missing)} predictions are NaN/inf, e.g. {missing[:3]}")
+    val = [r for r in manifest if split.get(r["image_id"]) == "val" and r["image_id"] in p]
+    calib: dict[str, Any] = {"calibration": "none"}
+    thr5 = None
+    if not a.no_calibrate:
+        # Outside detectors aren't calibrated for our data, and risk.py adds logit(p) to the
+        # metadata evidence, so map their scores to "P(AI) at 50/50" on val first, like the probe.
+        if len({r["y"] for r in val}) < 2:
+            raise SystemExit("Calibration needs val predictions for both classes (or pass --no-calibrate).")
+        cal = ScoreCalibrator().fit(np.array([p[r["image_id"]] for r in val]), np.array([int(r["y"]) for r in val]))
+        ids = list(p)
+        p = dict(zip(ids, cal.transform(np.array([p[i] for i in ids])).tolist()))
+        robust_p = {k: dict(zip(list(v), cal.transform(np.array(list(v.values()))).tolist())) for k, v in robust_p.items()}
+        thr5 = cal.threshold_fpr5
+        calib = ({"calibration": "platt_on_val_logit_balanced", "platt_coef": cal.coef, "platt_intercept": cal.intercept}
+                 if cal.applied else {"calibration": "skipped_nonpositive_slope"})
+        if not cal.applied:
+            print("  note: the detector's val scores don't rank fakes above reals (Platt slope <= 0), "
+                  "so its raw probabilities are used unchanged")
+    elif any(r["y"] == "0" for r in val):
+        thr5 = fpr5_threshold(np.array([p[r["image_id"]] for r in val if r["y"] == "0"]))
     pred, metrics, layer = evaluate_predictions(manifest, split, p, robust_p, thr5, _load_signals(Path(a.signals)),
                                                 RiskConfig())
     run_dir = new_run_dir(Path(a.runs), f"external_{a.name}")
@@ -272,9 +296,24 @@ def cmd_import_preds(a: argparse.Namespace) -> None:
     write_run(run_dir, {"model": a.name, "backbone": "external", "norm_version": a.norm_version,
                         "threshold_fpr5": thr5, "split_seed": _split_seed(Path(a.splits)),
                         "n_train": n["train"], "n_val": n["val"], "n_test": n["test"],
-                        "source_file": str(a.preds), "notes": a.notes or ""}, pred, pd.DataFrame(metrics), layer)
+                        "source_file": str(a.preds), **calib, "notes": a.notes or ""}, pred, pd.DataFrame(metrics), layer)
     rebuild_index(Path(a.runs))
     print((run_dir / "summary.md").read_text())
+
+
+# --------------------------------------------------------- export-images
+
+def cmd_export_images(a: argparse.Namespace) -> None:
+    from .export import export_images
+    from .preprocess import PERTURBATIONS
+    from .splits import read_splits
+    perts = list(PERTURBATIONS) if a.perturbations is None else a.perturbations
+    rows = _read_csv(Path(a.manifest))
+    counts = export_images(rows, read_splits(Path(a.splits)), Path(a.root), Path(a.normalized), Path(a.out),
+                           splits=tuple(a.splits_to_export), perturbations=tuple(perts),
+                           workers=a.workers)
+    size = Path(a.out).stat().st_size / 1e6
+    print(f"Wrote {a.out} ({size:.0f} MB): " + ", ".join(f"{k} {v}" for k, v in counts.items()))
 
 
 # --------------------------------------------------------------- analyze
@@ -395,6 +434,18 @@ def register(sub: argparse._SubParsersAction, workers: int) -> None:
     t.add_argument("--no-shortcut-check", action="store_true")
     t.set_defaults(fn=cmd_train_probe)
 
+    x = sub.add_parser("export-images", help="zip normalized (+ perturbed) images for an outside detector")
+    x.add_argument("--manifest", default=str(DATA / "manifest.csv"))
+    x.add_argument("--splits", default=str(DATA / "splits.csv"))
+    x.add_argument("--root", default=str(DATA / "raw/FraudBench"))
+    x.add_argument("--normalized", default=str(DATA / "normalized"))
+    x.add_argument("--out", default=str(DATA / "export/fraudbench_norm_v2.zip"))
+    x.add_argument("--splits-to-export", nargs="+", default=["val", "test"],
+                   help="val is needed for calibration; add train only to fine-tune")
+    x.add_argument("--perturbations", nargs="*", default=None, help="test-split robustness sets (default: all)")
+    x.add_argument("--workers", type=int, default=workers)
+    x.set_defaults(fn=cmd_export_images)
+
     i = sub.add_parser("import-preds", help="evaluate an external detector's predictions CSV")
     i.add_argument("--name", required=True)
     i.add_argument("--preds", required=True)
@@ -405,6 +456,7 @@ def register(sub: argparse._SubParsersAction, workers: int) -> None:
     i.add_argument("--signals", default=str(DATA / "screen/signals.jsonl"))
     i.add_argument("--runs", default="runs")
     i.add_argument("--notes", default="")
+    i.add_argument("--no-calibrate", action="store_true", help="use the detector's probabilities as-is")
     i.set_defaults(fn=cmd_import_preds)
 
     an = sub.add_parser("analyze", help="score single images with no labels: metadata + classifier + route")

@@ -179,7 +179,9 @@ def write_xlsx(path: Path, sheets: dict[str, pd.DataFrame]) -> None:
 
 def run_summary_md(config: dict, pred: pd.DataFrame, m: pd.DataFrame, layer: pd.DataFrame) -> str:
     L = [f"# Run {config['run_id']}", "",
-         f"- **Model:** {config.get('model')} on `{config.get('backbone', '—')}` embeddings"
+         (f"- **Model:** {config.get('model')} (outside detector, scores imported; {config.get('calibration', 'none')} calibration)"
+          if config.get('backbone') == 'external' else
+          f"- **Model:** {config.get('model')} on `{config.get('backbone', '—')}` embeddings")
          + (f", C={config['C']}" if config.get("C") else ""),
          f"- **Data:** {config.get('n_train', '—')} train / {config.get('n_val', '—')} val / {config.get('n_test', '—')} test images "
          f"(split seed {config.get('split_seed')}, grouped by source photo), preprocessing `{config.get('norm_version')}`",
@@ -201,7 +203,13 @@ def run_summary_md(config: dict, pred: pd.DataFrame, m: pd.DataFrame, layer: pd.
 
     logo = _logo(m)
     gens = sorted(g.split("=", 1)[1] for g in m[(m.eval_set == "test@0.5") & m.group.str.startswith("generator=")].group.unique())
-    if gens:
+    if gens and config.get("backbone") == "external":
+        # Not trained on FraudBench, so "seen in training" / leave-one-out don't apply: every generator is unseen.
+        L += ["", "## Per generator", "", "| generator | AUROC vs reals | TPR |", "|---|---|---|"]
+        for g in gens:
+            L.append(f"| {g} | {_fmt(_metric(m, 'test@0.5', f'generator={g}', 'auroc'), False)} | "
+                     f"{_fmt(_metric(m, 'test@0.5', f'generator={g}', 'tpr_fake'))} |")
+    elif gens:
         L += ["", "## Per generator", "", "| generator | AUROC vs reals | TPR (seen in training) | TPR (held out) |", "|---|---|---|---|"]
         for g in gens:
             unseen = logo[logo.held_out_generator == g]["tpr_unseen"].iloc[0] if not logo.empty and g in set(logo.held_out_generator) else None
