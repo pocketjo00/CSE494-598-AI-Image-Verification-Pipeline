@@ -313,3 +313,37 @@ def test_real_c2pa_ai_manifest(gen):
     r = check_provenance(str(img))
     assert "provenance.c2pa_ai_generated" in codes(r)
     assert "provenance.c2pa_integrity_failure" not in codes(r)
+
+
+def test_pipeline_eval_grading_flags_and_ablation():
+    import pandas as pd
+    from pipeline.pipeline_eval import build_cases, headline, outcome, wrong_but_flagged
+    assert outcome(0, "reject") == "wrongful_rejection" and outcome(1, "auto_approve") == "missed"
+    assert outcome(1, "human_review") == "caught_review" and outcome(0, "auto_approve") == "correct"
+
+    def st(stage, *codes, override=None):
+        r = StageResult(stage=stage, ran=True)
+        for c in codes:
+            r.add(c, c, route_override=override)
+        return r
+    signals = {"honest": [st("intake"), st("structure")],
+               "fake_png": [st("intake", "intake.extension_mismatch"), st("structure", "structure.lossless_format")],
+               "fake_c2pa": [st("intake"), st("provenance", "provenance.c2pa_ai_generated", override="reject")],
+               "intact": [st("intake"), st("structure")]}
+    pairs = pd.DataFrame([
+        {"image_id": "honest", "pair_type": "honest", "flagged": 0, "p_inconsistent": .1},
+        {"image_id": "fake_png", "pair_type": "consistent_fake", "flagged": 0, "p_inconsistent": .2},
+        {"image_id": "fake_c2pa", "pair_type": "consistent_fake", "flagged": 0, "p_inconsistent": .2},
+        {"image_id": "intact", "pair_type": "no_damage_shown", "flagged": 1, "p_inconsistent": .9}])
+    pairs = pairs.assign(image_subclass="x", generator="", category="c")
+    preds = pd.DataFrame({"image_id": ["honest", "fake_png", "fake_c2pa", "intact"], "p": [.01, .97, .3, .01]})
+    c = build_cases(pairs, preds, signals, RiskConfig()).set_index("image_id")
+    assert c.loc["honest", "route"] == "auto_approve" and c.loc["honest", "n_steps_flagged"] == 0
+    assert c.loc["fake_c2pa", "decided_by"] == "forced_reject" and c.loc["fake_c2pa", "flag_metadata"] == 1
+    assert c.loc["fake_png", "flag_intake"] == 1 and c.loc["fake_png", "flag_classifier"] == 1
+    # the intact photo looks clean to every image check; only the claim check blocks its approval
+    assert c.loc["intact", "route"] == "human_review" and c.loc["intact", "decided_by"] == "approve_blocked_by_claim"
+    assert c.loc["intact", "route_without_claim"] == "auto_approve"
+    h = headline(c.reset_index())
+    assert h["legit_wrongfully_rejected"] == 0 and h["fraud_missed"] == 0
+    assert wrong_but_flagged(c.reset_index()).n.sum() == 0

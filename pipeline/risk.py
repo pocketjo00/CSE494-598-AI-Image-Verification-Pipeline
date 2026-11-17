@@ -115,6 +115,21 @@ class RiskConfig:
         Path(path).write_text(json.dumps(asdict(self), indent=2))
 
 
+# The routing rules, in the order assess() checks them.
+ROUTING_RULES = {
+    "forced_reject": "A finding forces rejection (C2PA manifest declaring AI generation, hashes intact)",
+    "forced_review": "A finding forces review (custody hash mismatch, C2PA integrity failure, undecodable file)",
+    "pending_classifier": "No classifier score yet; nothing is auto-approved",
+    "metadata_alone_strong": "No classifier score, but metadata alone exceeds the reject threshold: review now",
+    "uncalibrated_classifier": "Classifier not calibrated on val: it may not approve or reject",
+    "reject_threshold": "Risk >= reject threshold and metadata corroborates (>= min_reject_metadata)",
+    "reject_downgraded": "Risk >= reject threshold, but metadata does not corroborate: review instead",
+    "approve_threshold": "Risk <= approve threshold",
+    "approve_blocked_by_claim": "Risk <= approve threshold, but the claim does not match the photo: review",
+    "review_band": "Risk between the thresholds",
+}
+
+
 @dataclass
 class RiskAssessment:
     score: float                     # P(fraudulent | evidence so far), 0-1
@@ -125,6 +140,8 @@ class RiskAssessment:
     contributions: list[dict[str, Any]]
     overrides: list[str]
     reasons: list[str]
+    # Which routing rule produced `route` (see ROUTING_RULES). Rules are checked in that order.
+    decided_by: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -167,36 +184,36 @@ def assess(stages: Iterable[StageResult], classifier_prob: float | None = None,
     overrides = [f.route_override for f in findings if f.route_override]
     reasons = [f"{f.code}: {f.message}" for f in findings if f.route_override]
     if "reject" in overrides:
-        route = "reject"
+        route, rule = "reject", "forced_reject"
     elif "review" in overrides:
-        route = "human_review"
+        route, rule = "human_review", "forced_review"
     elif classifier_prob is None:
-        route = "pending_classifier"
+        route, rule = "pending_classifier", "pending_classifier"
         if score >= cfg.reject_above:
-            route = "human_review"     # strong metadata evidence: send to a person now
+            route, rule = "human_review", "metadata_alone_strong"     # strong metadata evidence: send to a person now
             reasons.append("Metadata alone exceeds the reject threshold")
     elif not cfg.classifier_calibrated:
-        route = "human_review"
+        route, rule = "human_review", "uncalibrated_classifier"
         reasons.append("Classifier is not calibrated for this data; it can't approve or reject automatically")
     elif score >= cfg.reject_above:
-        route = "reject"
+        route, rule = "reject", "reject_threshold"
         if not cfg.classifier_can_reject and meta < cfg.min_reject_metadata:
             # The classifier carries the decision. Its errors land on honest customers,
             # so a person decides instead of an automatic rejection.
-            route = "human_review"
+            route, rule = "human_review", "reject_downgraded"
             reasons.append("Classifier exceeds the reject threshold, but metadata evidence "
                            f"({meta:.2f}) is below the corroboration minimum ({cfg.min_reject_metadata})")
     elif score <= cfg.approve_below:
-        route = "auto_approve"
+        route, rule = "auto_approve", "approve_threshold"
     else:
-        route = "human_review"
+        route, rule = "human_review", "review_band"
 
     if route == "auto_approve" and "no_auto_approve" in overrides:
-        route = "human_review"
+        route, rule = "human_review", "approve_blocked_by_claim"
     contributions.sort(key=lambda c: -abs(c["weight"]))
     return RiskAssessment(score=round(score, 4), logit=round(logit, 4), route=route,
                           metadata_logit=round(meta, 4), classifier_prob=classifier_prob,
-                          contributions=contributions, overrides=overrides, reasons=reasons)
+                          contributions=contributions, overrides=overrides, reasons=reasons, decided_by=rule)
 
 
 def finding_vector(stages: Iterable[StageResult], codes: list[str] | None = None) -> dict[str, int]:

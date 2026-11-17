@@ -171,6 +171,33 @@ FraudBench has no mismatched claims, so evaluation builds them inside each split
 A flagged claim adds the finding `claim.inconsistent`, which blocks auto-approval (`route_override="no_auto_approve"`).
 It doesn't add to the risk score and can't cause a rejection, because a mismatch isn't evidence of an AI image.
 
+## Step 5: end-to-end routing evaluation (`pipeline/pipeline_eval.py`)
+
+```bash
+python -m pipeline evaluate-pipeline --probe-run runs/<probe_run>      # -> runs/pipeline/<run_id>/
+```
+
+This command routes every test photo+claim case through all four stages under `configs/risk_final.json`. The cases are
+honest claims, AI fakes with their own claims, intact photos with damage claims, and wrong-item claims. Outcomes are graded on three levels:
+
+| case | auto-approve | human review | reject |
+|---|---|---|---|
+| honest claim | correct | unnecessary review | **wrongful rejection** |
+| fraud | **missed** | caught by review | caught automatically |
+
+**Which steps flagged it, even when the final route was wrong.** Each step's own flag is recorded per case:
+intake finding, metadata evidence, classifier p ≥ 0.5, and claim mismatch. The output then reports:
+
+- **Step flags:** how often each step flags each case type (detection on fraud, false alarms on honest claims).
+- **Step signal AUROC:** threshold-free. How well each step's raw score ranks each fraud type above honest claims.
+- **Wrong but flagged:** for missed fraud, which steps had the right signal; for honest claims sent to review, which step raised the alarm.
+- **Unique catches:** caught fraud that only one step flagged.
+- **Ablation:** every case re-routed with one step removed.
+- **Decided by:** which routing rule (`risk.ROUTING_RULES`) produced each route.
+- **Step combinations:** every combination of flags and how those cases ended up.
+
+All tables are written to `summary.md` and to `results.xlsx` (one sheet each, plus every case and the routing rules).
+
 ## How the risk score works (`pipeline/risk.py`)
 
 Each check emits **findings** with stable codes (e.g. `provenance.c2pa_ai_generated`) and no weights.

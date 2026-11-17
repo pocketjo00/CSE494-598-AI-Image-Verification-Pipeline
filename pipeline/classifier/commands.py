@@ -8,6 +8,7 @@
   import-preds  evaluate an outside model's predictions (CO-SPY etc.)      -> runs/<run_id>/
   fit-fusion    fit fusion weights + thresholds on val for an existing run -> runs/<run_id>/
   claim-check   Stage 4: train/evaluate photo-claim consistency (CLIP)    -> runs/claims/<run_id>/
+  evaluate-pipeline  Step 5: all four stages + routing, per-step attribution -> runs/pipeline/<run_id>/
   analyze       one or more images, no labels: intake + metadata + classifier + route
   report        rebuild runs/runs_index.csv, runs/all_runs.xlsx, runs/SUMMARY.md
 """
@@ -502,6 +503,70 @@ def cmd_claim_check(a: argparse.Namespace) -> None:
     print(f"\nRun saved to {run_dir}/ (claim_model.joblib, pairs.csv, metrics.csv, summary.md)")
 
 
+def cmd_evaluate_pipeline(a: argparse.Namespace) -> None:
+    """Step 5: route every test photo+claim case through all four stages under one risk policy,
+    then report routing, outcomes, per-step flags, wrong-but-flagged attribution and ablations."""
+    import pandas as pd
+    from datetime import datetime
+    from ..pipeline_eval import (ablation_table, build_cases, combination_table, decided_by_table, headline,
+                                 routing_table, step_flag_table, step_signal_auroc, unique_catches, wrong_but_flagged)
+    from ..risk import ROUTING_RULES
+    from .runs import git_commit
+
+    probe_run = Path(a.probe_run)
+    claims_run = Path(a.claims_run) if a.claims_run else _latest_claim_model(Path(a.runs)).parent
+    cfg = RiskConfig.from_json(a.risk_config) if a.risk_config else RiskConfig()
+    pairs = pd.read_csv(claims_run / "pairs.csv")
+    pairs = pairs[pairs.split == a.split]
+    preds = pd.read_csv(probe_run / "predictions.csv")
+    cases = build_cases(pairs, preds, _load_signals(Path(a.signals)), cfg)
+    tables = {
+        "Headline": pd.DataFrame([headline(cases)]),
+        "Routing": routing_table(cases),
+        "Step flags": step_flag_table(cases),
+        "Step signal AUROC": step_signal_auroc(cases),
+        "Wrong but flagged": wrong_but_flagged(cases),
+        "Unique catches": unique_catches(cases),
+        "Ablation": ablation_table(cases),
+        "Decided by": decided_by_table(cases),
+        "Step combinations": combination_table(cases),
+    }
+    run_dir = Path(a.runs) / "pipeline" / f"{datetime.now():%Y%m%d-%H%M%S}_pipeline_eval"
+    run_dir.mkdir(parents=True)
+    config = {"run_id": run_dir.name, "created": datetime.now().isoformat(timespec="seconds"),
+              "git_commit": git_commit(), "split": a.split, "probe_run": probe_run.name, "claims_run": claims_run.name,
+              "risk_config": a.risk_config or "default (hand-set)", **_policy(cfg),
+              "n_cases": cases.case_type.value_counts().to_dict(), "notes": a.notes}
+    (run_dir / "config.json").write_text(json.dumps(config, indent=2, default=str))
+    cases.to_csv(run_dir / "cases.csv", index=False)
+    with pd.ExcelWriter(run_dir / "results.xlsx") as xw:
+        for name, t in tables.items():
+            t.to_excel(xw, sheet_name=name[:31], index=False)
+        cases.to_excel(xw, sheet_name="Cases", index=False)
+        pd.DataFrame([{"rule": k, "meaning": v} for k, v in ROUTING_RULES.items()]).to_excel(xw, sheet_name="Routing rules", index=False)
+        pd.DataFrame([{"key": k, "value": str(v)} for k, v in config.items()]).to_excel(xw, sheet_name="Config", index=False)
+
+    def md(t: pd.DataFrame) -> str:
+        t = t.copy()
+        for col in t.columns:
+            if t[col].dtype.kind == "f":
+                t[col] = t[col].map(lambda x: "–" if pd.isna(x) else (f"{x:.3f}" if "auroc" in str(col).lower() or "(" in str(col) or "score" in str(col) else f"{100 * x:.1f}%"))
+        return "| " + " | ".join(map(str, t.columns)) + " |\n|" + "---|" * len(t.columns) + "\n" + "\n".join(
+            "| " + " | ".join(map(str, r)) + " |" for r in t.itertuples(index=False))
+    L = [f"# Pipeline evaluation {run_dir.name}", "",
+         f"- **Cases:** {a.split} photo+claim cases from `{claims_run.name}`, classifier scores from `{probe_run.name}`",
+         f"- **Policy:** `{config['risk_config']}` (approve ≤ {cfg.approve_below}, reject ≥ {cfg.reject_above}, "
+         f"metadata ≥ {cfg.min_reject_metadata} to corroborate a reject)", f"- **Commit:** {config['git_commit']}", ""]
+    for name, t in tables.items():
+        if name != "Step combinations":
+            L += [f"## {name}", "", md(t), ""]
+    L += ["## Step combinations (top 10 per class)", "",
+          md(tables["Step combinations"].groupby("cases").head(10)), ""]
+    (run_dir / "summary.md").write_text("\n".join(L))
+    print("\n".join(L))
+    print(f"Run saved to {run_dir}/ (cases.csv, results.xlsx, summary.md)")
+
+
 def _latest_claim_model(runs: Path) -> Path | None:
     c = sorted((runs / "claims").glob("*/claim_model.joblib"))
     return c[-1] if c else None
@@ -678,6 +743,16 @@ def register(sub: argparse._SubParsersAction, workers: int) -> None:
     cc.add_argument("--runs", default="runs")
     cc.add_argument("--notes", default="")
     cc.set_defaults(fn=cmd_claim_check)
+
+    ep = sub.add_parser("evaluate-pipeline", help="Step 5: route all test photo+claim cases through all four stages")
+    ep.add_argument("--probe-run", required=True, help="run folder with classifier predictions.csv")
+    ep.add_argument("--claims-run", default=None, help="Stage 4 run folder (default: latest under runs/claims)")
+    ep.add_argument("--risk-config", default="configs/risk_final.json")
+    ep.add_argument("--signals", default=str(DATA / "screen/signals.jsonl"))
+    ep.add_argument("--split", default="test", choices=["val", "test"])
+    ep.add_argument("--runs", default="runs")
+    ep.add_argument("--notes", default="")
+    ep.set_defaults(fn=cmd_evaluate_pipeline)
 
     i = sub.add_parser("import-preds", help="evaluate an external detector's predictions CSV")
     i.add_argument("--name", required=True)
