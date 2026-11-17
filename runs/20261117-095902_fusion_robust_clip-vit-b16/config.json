@@ -1,0 +1,56 @@
+{
+  "run_id": "20261117-095902_fusion_robust_clip-vit-b16",
+  "created": "2026-11-17T09:59:02",
+  "git_commit": "f770f75",
+  "model": "linear_probe",
+  "backbone": "clip-vit-b16",
+  "C": 0.03,
+  "norm_version": "norm_v2",
+  "split_seed": "0",
+  "threshold_fpr5": 0.7515149116516113,
+  "calibration": null,
+  "source_run": "20261117-095239_probe_clip-vit-b16",
+  "n_train": 5503,
+  "n_val": 1131,
+  "n_test": 1294,
+  "fusion": "fitted_on_val",
+  "fitted_codes": [
+    "exif.consistent_camera_record",
+    "intake.extension_mismatch",
+    "structure.editor_segments",
+    "structure.generator_resolution",
+    "structure.lossless_format"
+  ],
+  "locked_codes_firing_on_val": [
+    "exif.absent",
+    "provenance.c2pa_ai_generated",
+    "provenance.c2pa_untrusted_signer",
+    "structure.double_compression"
+  ],
+  "val_log_loss": 0.18905,
+  "l2": 1.0,
+  "max_fitted_weight": 4.0,
+  "fitted_weights": {
+    "exif.consistent_camera_record": -0.2655,
+    "intake.extension_mismatch": 3.4153,
+    "structure.editor_segments": 0.0,
+    "structure.generator_resolution": 2.533,
+    "structure.lossless_format": 1.8301
+  },
+  "classifier_weight": 0.8541,
+  "prior_logodds": -1.5638,
+  "target_max_fake_approve": 0.02,
+  "target_max_real_reject": 0.0,
+  "target_reject_floor": 0.9,
+  "target_tuned_without": [
+    "intake.extension_mismatch",
+    "structure.lossless_format",
+    "structure.generator_resolution"
+  ],
+  "policy_approve_below": 0.04,
+  "policy_reject_above": 0.9,
+  "policy_classifier_can_reject": false,
+  "policy_min_reject_metadata": 1.0,
+  "policy_classifier_calibrated": true,
+  "notes": "fusion weights + thresholds fitted on val for 20261117-095239_probe_clip-vit-b16"
+}

@@ -6,6 +6,7 @@
   train-probe   train + calibrate + evaluate a linear probe                -> runs/<run_id>/
   export-images package normalized images for an outside detector            -> data/export/*.zip
   import-preds  evaluate an outside model's predictions (CO-SPY etc.)      -> runs/<run_id>/
+  fit-fusion    fit fusion weights + thresholds on val for an existing run -> runs/<run_id>/
   analyze       one or more images, no labels: intake + metadata + classifier + route
   report        rebuild runs/runs_index.csv, runs/all_runs.xlsx, runs/SUMMARY.md
 """
@@ -325,6 +326,87 @@ def cmd_export_images(a: argparse.Namespace) -> None:
     print(f"Wrote {a.out} ({size:.0f} MB): " + ", ".join(f"{k} {v}" for k, v in counts.items()))
 
 
+# ------------------------------------------------------------ fit-fusion
+
+def cmd_fit_fusion(a: argparse.Namespace) -> None:
+    """Fit the risk-fusion weights and thresholds on val, using an existing run's
+    classifier scores, then compare hand-set vs fitted routing on test. The test set
+    is also re-scored with the file-format findings removed, to show how much of any
+    gain depends on FraudBench's file-format quirks."""
+    import pandas as pd
+    from .fusion import FORMAT_ARTIFACTS, fit_fusion, route_summary, routes, tune_thresholds
+    from .preprocess import PERTURBATIONS
+    from .runs import new_run_dir, rebuild_index, write_run
+    from .splits import read_splits
+
+    src = Path(a.run)
+    src_cfg = json.loads((src / "config.json").read_text())
+    if src_cfg.get("calibration", "platt").startswith("skipped") or src_cfg.get("calibration") == "none":
+        raise SystemExit("Fusion needs a calibrated classifier; this run's scores aren't calibrated.")
+    pred = pd.read_csv(src / "predictions.csv")
+    signals = _load_signals(Path(a.signals))
+    pred = pred[pred.image_id.isin(signals)]
+    v, t = pred[pred.split == "val"], pred[pred.split == "test"]
+    if v.empty or t.empty:
+        raise SystemExit("The run needs val and test predictions.")
+    stages = lambda df: [signals[i] for i in df.image_id]
+    base = RiskConfig.from_json(a.risk_config) if a.risk_config else RiskConfig()
+
+    fitted, info = fit_fusion(stages(v), v.p.values, v.y.values, base, l2=a.l2)
+    tuned, targets = tune_thresholds(stages(v), v.p.values, v.y.values, fitted, max_fake_approve=a.max_fake_approve,
+                                     drop=FORMAT_ARTIFACTS if a.tune_for_resaved else ())
+
+    comp = []
+    for policy, cfg in (("hand-set", base), ("fitted", tuned)):
+        for scenario, drop in (("as submitted", ()), ("re-saved as JPEG, resized", FORMAT_ARTIFACTS)):
+            for name, df in (("val", v), ("test", t)):
+                comp.append({"policy": policy, "scenario": scenario, "split": name,
+                             **route_summary(df.subclass.values, routes(stages(df), df.p.values, cfg, drop))})
+    comp = pd.DataFrame(comp)
+
+    manifest = _read_csv(Path(a.manifest))
+    split = read_splits(Path(a.splits))
+    p = dict(zip(pred.image_id, pred.p.astype(float)))
+    robust_p = {k: {i: float(x) for i, x in zip(pred.image_id, pred[f"p_{k}"]) if pd.notna(x)}
+                for k in PERTURBATIONS if f"p_{k}" in pred}
+    out_pred, metrics, layer = evaluate_predictions(manifest, split, p, robust_p, src_cfg.get("threshold_fpr5"),
+                                                    signals, tuned)
+    run_dir = new_run_dir(Path(a.runs), f"fusion{'_robust' if a.tune_for_resaved else ''}_{src_cfg.get('backbone', 'x')}")
+    tuned.to_json(run_dir / "risk_config.json")
+    n = {s: int((out_pred.split == s).sum()) for s in ("train", "val", "test")}
+    fitted_w = {c: tuned.weights[c] for c in info["fitted_codes"]}
+    write_run(run_dir, {**{k: src_cfg.get(k) for k in ("model", "backbone", "C", "norm_version", "split_seed",
+                                                         "threshold_fpr5", "calibration")},
+                        "source_run": src.name, "n_train": n["train"], "n_val": n["val"], "n_test": n["test"],
+                        "fusion": "fitted_on_val", **info, "fitted_weights": fitted_w,
+                        "classifier_weight": tuned.classifier_weight, "prior_logodds": tuned.prior_logodds,
+                        **{f"target_{k}": x for k, x in targets.items()}, **_policy(tuned),
+                        "notes": a.notes or f"fusion weights + thresholds fitted on val for {src.name}"},
+              out_pred, pd.DataFrame(metrics), layer)
+    comp.to_csv(run_dir / "fusion_comparison.csv", index=False)
+
+    pct = lambda x: f"{100 * x:.1f}%"
+    L = ["", "## Fusion fitted on val", "",
+         f"Classifier scores from `{src.name}`. Fitted weights: "
+         + ", ".join(f"`{c}` {w:+.2f}" for c, w in fitted_w.items())
+         + f"; classifier weight {tuned.classifier_weight:.2f}, prior {tuned.prior_logodds:+.2f}. "
+         f"Thresholds tuned on val{' as if every fake were re-saved as JPEG' if a.tune_for_resaved else ''}: "
+         f"approve ≤ {tuned.approve_below}, reject ≥ {tuned.reject_above}. "
+         "Locked at hand-set values: " + ", ".join(f"`{c}`" for c in info["locked_codes_firing_on_val"]) + ".", "",
+         "| policy | scenario | honest auto-approved | honest to review | honest rejected | fakes rejected | "
+         "fakes to review | fakes auto-approved |", "|---|---|---|---|---|---|---|---|"]
+    for _, r in comp[comp.split == "test"].iterrows():
+        L.append(f"| {r.policy} | {r.scenario} | {pct(r.reals_auto_approved)} | {pct(r.reals_to_review)} | "
+                 f"{pct(r.reals_rejected)} | {pct(r.fakes_rejected)} | {pct(r.fakes_to_review)} | {pct(r.fakes_auto_approved)} |")
+    L += ["", "Test split. \"Re-saved\" drops findings a fraudster removes by saving the image as a JPEG at a "
+          "different size: " + ", ".join(f"`{c}`" for c in FORMAT_ARTIFACTS) + ".", ""]
+    with open(run_dir / "summary.md", "a", encoding="utf-8") as fh:
+        fh.write("\n".join(L))
+    rebuild_index(Path(a.runs))
+    print("\n".join(L))
+    print(f"Run saved to {run_dir}/ (risk_config.json, fusion_comparison.csv, results.xlsx, summary.md)")
+
+
 # --------------------------------------------------------------- analyze
 
 def _latest_probe(runs: Path) -> Path:
@@ -454,6 +536,21 @@ def register(sub: argparse._SubParsersAction, workers: int) -> None:
     x.add_argument("--perturbations", nargs="*", default=None, help="test-split robustness sets (default: all)")
     x.add_argument("--workers", type=int, default=workers)
     x.set_defaults(fn=cmd_export_images)
+
+    ff = sub.add_parser("fit-fusion", help="fit risk-fusion weights + thresholds on val for an existing run")
+    ff.add_argument("--run", required=True, help="run folder whose classifier scores to use")
+    ff.add_argument("--manifest", default=str(DATA / "manifest.csv"))
+    ff.add_argument("--splits", default=str(DATA / "splits.csv"))
+    ff.add_argument("--signals", default=str(DATA / "screen/signals.jsonl"))
+    ff.add_argument("--risk-config", default=None, help="starting/locked weights (default: hand-set)")
+    ff.add_argument("--l2", type=float, default=1.0)
+    ff.add_argument("--max-fake-approve", type=float, default=0.02, help="val fakes allowed to auto-approve")
+    ff.add_argument("--plain-thresholds", dest="tune_for_resaved", action="store_false",
+                    help="tune thresholds on the files as submitted. The default (robust) tunes as if every image "
+                         "were re-saved as JPEG, so a fraudster can't buy auto-approval by stripping format clues")
+    ff.add_argument("--runs", default="runs")
+    ff.add_argument("--notes", default="")
+    ff.set_defaults(fn=cmd_fit_fusion)
 
     i = sub.add_parser("import-preds", help="evaluate an external detector's predictions CSV")
     i.add_argument("--name", required=True)

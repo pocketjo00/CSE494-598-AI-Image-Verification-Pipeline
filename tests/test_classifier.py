@@ -176,3 +176,43 @@ def test_score_calibrator_never_flips_a_detector():
     raw = 1 / (1 + np.exp(-(rng.normal(0, 1, 400) - 0.5 * y)))       # slightly backwards detector
     cal = ScoreCalibrator().fit(raw, y)
     assert not cal.applied and np.allclose(cal.transform(raw), raw)  # passed through, AUROC stays < 0.5
+
+
+def _stages(*codes):
+    from pipeline.signals import StageResult
+    r = StageResult(stage="t", ran=True)
+    for c in codes:
+        r.add(c, c)
+    return [r]
+
+
+def test_fusion_fit_respects_locks_signs_and_targets():
+    from pipeline.classifier.fusion import MAX_FITTED_WEIGHT, fit_fusion, route_summary, routes, tune_thresholds
+    from pipeline.risk import DEFAULT_WEIGHTS
+    rng = np.random.default_rng(0)
+    S, p, y = [], [], []
+    for k in range(600):
+        fake = k % 4 != 0                                            # 3:1 like FraudBench
+        codes = []
+        if fake and rng.random() < 0.6:
+            codes.append("intake.extension_mismatch")                # separates perfectly: must hit the cap, not blow up
+        if not fake and rng.random() < 0.7:
+            codes.append("structure.double_compression")             # locked at 0
+        if not fake and rng.random() < 0.1:
+            codes.append("structure.editor_segments")                # reals only: sign constraint keeps it >= 0
+        S.append(_stages(*codes))
+        p.append(float(np.clip(rng.normal(0.75 if fake else 0.3, 0.15), 0.01, 0.99)))
+        y.append(int(fake))
+    p, y = np.array(p), np.array(y)
+    cfg, info = fit_fusion(S, p, y)
+    assert cfg.weights["structure.double_compression"] == DEFAULT_WEIGHTS["structure.double_compression"]
+    assert "structure.double_compression" in info["locked_codes_firing_on_val"]
+    assert 0 < cfg.weights["intake.extension_mismatch"] <= MAX_FITTED_WEIGHT
+    assert cfg.weights["structure.editor_segments"] == 0.0
+    assert cfg.weights["exif.future_date"] == DEFAULT_WEIGHTS["exif.future_date"]   # never fired: untouched
+    assert cfg.classifier_weight > 0
+    tuned, _ = tune_thresholds(S, p, y, cfg, max_fake_approve=0.02)
+    sub = np.where(y == 1, "fake_damaged", "real_undamaged")
+    s = route_summary(sub, routes(S, p, tuned))
+    assert s["fakes_auto_approved"] <= 0.02 and s["reals_rejected"] == 0.0
+    assert tuned.reject_above >= 0.90 and tuned.approve_below < tuned.reject_above
