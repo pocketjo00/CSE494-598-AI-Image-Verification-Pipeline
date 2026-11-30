@@ -1,0 +1,13 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.20
+pillow>=10.3
+numpy>=1.26
+scikit-learn==1.7.2
+scipy>=1.13
+joblib>=1.4
+torch>=2.5
+torchvision>=0.20
+open_clip_torch>=2.26
+piexif>=1.1.3
+c2pa-python>=0.10

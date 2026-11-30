@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Evidence Lab — Image verification</title><meta name="description" content="A research demo for layered verification of refund-claim images."><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><a href="/" class="brand"><span class="mark">E<span>·</span></span>Evidence<span class="light">Lab</span></a><nav><a href="#workspace" class="active">Analyze evidence</a><a href="#method">How it works</a><span class="research">RESEARCH DEMO</span></nav></header>
+<main>
+<section class="intro"><div><p class="eyebrow">IMAGE VERIFICATION / CSE 494–598</p><h1>A closer look.<br><span>A clearer decision.</span></h1><p class="lede">Examine an image through provenance, file forensics and AI detection. Add a claim to check what the photo actually supports.</p></div><aside class="intro-note"><div class="layers-icon"><i></i><i></i><i></i></div><p>One image.<br>Multiple layers of evidence.</p><span>Trace the reasoning behind each recommendation.</span></aside></section>
+<section id="workspace" class="workspace">
+<form id="analysis-form" class="upload-panel" autocomplete="off">
+<div class="section-heading"><h2>Submit evidence</h2><span>01 / INPUT</span></div>
+<label id="dropzone" class="dropzone" tabindex="0" for="image"><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"><span class="upload-icon">＋</span><strong>Drop your image here</strong><span>or click to browse files</span><small>JPEG, PNG or WebP · up to 12 MB · 25 MP</small></label>
+<div id="preview-box" class="preview-box" hidden><img id="preview" alt="Selected evidence preview"><div class="file-info"><span id="filename"></span><button id="remove" type="button" class="text-button">Remove</button></div></div>
+<label class="field-label" for="claim">Customer claim <span>optional</span></label><textarea id="claim" name="claim" rows="3" maxlength="1500" placeholder="e.g. The screen arrived cracked along the bottom edge."></textarea><p class="field-help">English claim text is recommended for this research model.</p>
+<details class="date-details"><summary>Add order & claim dates</summary><div class="date-grid"><label>Order date<input name="order_date" type="date"></label><label>Claim date<input name="claim_date" type="date"></label></div></details>
+<div id="token-field" hidden><label class="field-label" for="token">Demo access token</label><input id="token" type="password" placeholder="Provided by the demo host"></div>
+<button id="analyze" type="submit" class="primary" disabled>Analyze image</button>
+<p class="privacy"><span>◈</span> Your image is used only for this analysis. The server deletes its temporary copy after processing.</p>
+<p id="error" class="error" role="alert" hidden></p>
+</form>
+<section class="results-panel" aria-live="polite"><div class="section-heading"><h2>Analysis workspace</h2><span id="workspace-state">02 / OUTPUT</span></div>
+<div id="server-state" class="server-state">Connecting to the analysis server…</div>
+<div id="empty" class="empty"><div class="evidence-art"><div class="art-grid"></div><div class="art-card"><span>IMAGE EVIDENCE</span><div class="mountain"></div><div class="scan-line"></div></div><span class="art-label top">PROVENANCE</span><span class="art-label bottom">PIXEL ANALYSIS</span></div><h3>The details make the difference.</h3><p>Upload an image to reveal its file signals, AI-image score and a traceable routing recommendation.</p><div class="stage-chips"><span>SHA-256</span><span>C2PA / EXIF</span><span>CLIP</span><span>Claim check</span></div></div>
+<div id="progress" class="progress" hidden><div class="spinner"></div><h3 id="progress-title">Waiting for analysis</h3><p id="progress-copy">Your image is queued on the server.</p><p class="field-help">First model inference can take a few minutes on CPU. This page shows actual job status.</p></div>
+<div id="result" hidden><div id="decision" class="decision"><span class="eyebrow">ROUTING RECOMMENDATION</span><h3 id="route-title"></h3><p id="route-copy"></p><span id="complete-label" class="completion"></span></div>
+<div class="score-grid"><div><span>Combined risk score</span><strong id="risk-score">—</strong><small>Research score · not a fraud probability</small></div><div><span>Classifier p(AI)</span><strong id="ai-score">—</strong><small id="ai-help">Calibrated model output</small></div></div>
+<div id="notices" class="notices"></div><div class="subheading"><h3>Layer-by-layer findings</h3><span id="duration"></span></div><div id="stages"></div>
+<details class="file-details"><summary>File fingerprint & decision trace</summary><dl id="file-facts"></dl><h4>Score contributions</h4><div id="contributions"></div></details>
+<div class="report-actions"><button type="button" id="download" class="secondary">Download JSON report</button><span>Report expires on the server after 30 minutes.</span></div></div>
+</section></section>
+<section id="method" class="method"><div class="method-top"><p class="eyebrow">THE METHOD</p><h2>Different checks.<br>Complementary evidence.</h2><p>No single signal establishes authenticity. The pipeline combines complementary checks and routes uncertainty to a human.</p></div><div class="method-grid"><article><span>01</span><h3>Preserve</h3><p>Fingerprint original bytes and inspect the actual file format before analysis.</p></article><article><span>02</span><h3>Inspect</h3><p>Read provenance credentials, metadata consistency and encoding traces.</p></article><article><span>03</span><h3>Compare</h3><p>Run a calibrated CLIP probe and, when supplied, compare the photo with the claim.</p></article><article><span>04</span><h3>Route</h3><p>Combine findings into a reviewable recommendation, with stricter rules for rejection.</p></article></div></section>
+<aside class="scope"><strong>A research tool, not a fraud verdict.</strong><p>Model predictions can be wrong. AI generation does not by itself establish fraud. Prompt-based verification is a proposed extension and is not run in this demo. Images without metadata are not automatically suspicious.</p></aside>
+</main><footer><span>Evidence Lab</span><span>AI Evidence Image Verification Pipeline · CyberQueens</span><span>Built for investigation.</span></footer>
+</body></html>
