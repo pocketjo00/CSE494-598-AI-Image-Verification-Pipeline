@@ -3,9 +3,10 @@
 A layered pipeline that checks whether evidence images (e.g. refund-claim photos) are
 AI-generated or manipulated. It's evaluated on [FraudBench](https://huggingface.co/datasets/TristanYan/FraudBench).
 
-This repo implements **Stage 1, intake / chain of custody**, **Stage 2, metadata triage**, and
-**Stage 3, the AI-image classifier** (a CLIP linear probe, plus a hook for evaluating outside detectors like CO-SPY).
-All three feed one shared risk score that routes each image.
+This repo implements **Stage 1, intake / chain of custody**, **Stage 2, metadata triage**,
+**Stage 3, the AI-image classifier** (a CLIP linear probe, plus a hook for evaluating outside detectors like CO-SPY) and
+**Stage 4, photo/claim consistency**. All four feed one shared risk score that routes each image. A
+[web demo](#web-demo) runs the whole pipeline on an uploaded image in the browser.
 
 **Report:** [docs/Pipeline_Design_and_Methods_Report.pdf](docs/Pipeline_Design_and_Methods_Report.pdf) covers the design,
 the changes made along the way and why, and the full-dataset results. The raw numbers behind it are in
@@ -27,6 +28,79 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 brew install exiftool        # optional; adds exiftool's structural warnings
 ```
+
+## Web demo
+
+A browser front end (`web/`) and a FastAPI server (`server.py`) that wrap the same pipeline code used for the
+results. Upload a JPEG, PNG or WebP image. You can also type the customer's claim and the order and claim dates.
+The page then shows:
+
+- the routing recommendation (auto-approve, human review or reject) and the rule that decided it
+- the combined risk score and the classifier's p(AI)
+- every finding from intake, metadata, the classifier and the claim check, with its contribution to the score
+- a downloadable JSON report
+
+The server uses the final policy, [configs/risk_final.json](configs/risk_final.json), with the ViT-L/14 probe and
+the Stage 4 v2 claim model.
+
+### Run it locally (macOS / Linux)
+
+```bash
+# 1. Environment (or reuse the .venv from Setup and just run the pip line)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-web.txt
+
+# 2. Model files: copies of the trained models saved in the run folders
+mkdir -p models
+cp runs/20261117-095249_probe_clip-vit-l14/probe.joblib            models/probe.joblib
+cp runs/claims/20261117-101338_claims_clip-vit-l14/claim_model.joblib models/claim_model.joblib
+
+# 3. One-time: download CLIP ViT-L/14 (about 1.6 GB, into .model-cache/) and check that inference works
+python prepare_models.py
+
+# 4. Start the server, then open http://127.0.0.1:8000
+python -m uvicorn server:app --host 127.0.0.1 --port 8000 --workers 1
+```
+
+Check that it is ready with `curl http://127.0.0.1:8000/api/health`. It should report `"mode": "full_pipeline"`.
+
+### Run it locally (Windows, PowerShell)
+
+Copy the two model files into `models\` as in step 2 above, then:
+
+```powershell
+.\setup.ps1     # creates .venv, installs requirements-web.txt, runs prepare_models.py
+.\start.ps1     # serves http://127.0.0.1:8000
+```
+
+`.\setup.ps1 -PipelinePath <path to this repo>` copies the newest claim model from `runs\claims\` for you. It
+does not copy the probe.
+
+### Good to know
+
+- **Metadata-only mode.** If `prepare_models.py` has not run, or `models/probe.joblib` is missing, the server
+  still starts. Intake and metadata checks still run, but there is no AI probability and no claim check, and
+  the page says so. If `models/claim_model.joblib` is missing, everything except the claim check runs.
+- **First analysis is slow.** The models load on the first request: about 20 seconds on an Apple-silicon Mac
+  (CPU), longer on slower machines. Later requests take about 2 seconds.
+- **scikit-learn version.** The model files were saved with scikit-learn 1.9.1, and `requirements-web.txt` pins
+  that version. The server refuses to load a model saved with a different version, so keep them in step if you
+  retrain.
+- **Limits.**
+  - Uploads: 12 MB and 25 megapixels, JPEG, PNG or WebP only.
+  - Claim text: 1,500 characters.
+  - Queue: at most 4 jobs waiting or running; a full queue returns HTTP 429.
+  - Results expire after 30 minutes.
+- **Access token.** Set `DEMO_API_TOKEN=<secret>` before starting the server to require a token. The page then
+  shows a token field. API clients send `Authorization: Bearer <secret>`. Set a token before using
+  `--host 0.0.0.0` to expose the server beyond your machine.
+- **Privacy.** Each upload is written to a temporary folder under `.runtime/` (or `DEMO_TEMP_DIR`) and deleted
+  after analysis. Requests to `/api/` from other websites are refused.
+- **API.**
+  - `POST /api/analyze` (form fields `image`, `claim`, `claim_date`, `order_date`; dates as YYYY-MM-DD) returns a `job_id`.
+  - `GET /api/jobs/<job_id>` returns `queued`, `running`, `complete` (with the result) or `failed`.
+  - `GET /api/health` reports whether the models are ready.
+- The demo is a research tool. It gives a routing recommendation, not a fraud verdict.
 
 ## Usage
 
